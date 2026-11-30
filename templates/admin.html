@@ -262,6 +262,7 @@
                     <div class="panel-head" style="flex-wrap: wrap;">
                         <h2 class="panel-title">Galeri Kurasi Dataset</h2>
                         <div class="toolbar-inline">
+                            <input type="text" id="dsSearch" class="input" placeholder="Cari nama berkas (mis. WhatsApp)..." style="width: 190px; padding: 5px 8px;">
                             <select id="dsFilterSplit" class="select" style="width: 120px; padding: 5px 8px;">
                                 <option value="all">Semua Split</option>
                                 <option value="train">Train</option>
@@ -878,8 +879,9 @@
         async function loadDatasetGallery() {
             const sp = document.getElementById('dsFilterSplit').value;
             const cat = document.getElementById('dsFilterCat').value;
+            const q = (document.getElementById('dsSearch') ? document.getElementById('dsSearch').value.trim() : '');
             try {
-                const res = await apiFetch('/api/admin/dataset/list?split=' + sp + '&category=' + cat);
+                const res = await apiFetch('/api/admin/dataset/list?split=' + sp + '&category=' + cat + '&search=' + encodeURIComponent(q));
                 const data = await res.json();
                 if (data.counts) updateDatasetKpis(data.counts);
                 const grid = document.getElementById('datasetGallery');
@@ -959,6 +961,11 @@
 
         document.getElementById('dsFilterSplit').addEventListener('change', loadDatasetGallery);
         document.getElementById('dsFilterCat').addEventListener('change', loadDatasetGallery);
+        let dsSearchTimer = null;
+        document.getElementById('dsSearch').addEventListener('input', () => {
+            clearTimeout(dsSearchTimer);
+            dsSearchTimer = setTimeout(loadDatasetGallery, 250);
+        });
 
         document.getElementById('btnAutoSplit').addEventListener('click', async () => {
             const r = await apiFetch('/api/admin/dataset/autosplit', { method: 'POST' });

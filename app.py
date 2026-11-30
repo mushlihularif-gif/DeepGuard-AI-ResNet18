@@ -986,7 +986,22 @@ def predict_image():
                 complement *= (1.0 - w * comp["prob_fake"])
                 ensemble_ms += comp["latency_ms"]
                 used_any = True
-        ensemble_fake = (1.0 - complement) if used_any else primary_prob_fake
+        if used_any:
+            ensemble_fake = 1.0 - complement
+        else:
+            # Graceful fallback when SOTA weights (Smaug/ViT/Detectra) are not downloaded locally:
+            # average all active loaded neural models instead of silently collapsing to 1 single model.
+            active_peers = [
+                c for aid, c in comparison.items()
+                if aid not in ("ensemble", "ela") and c.get("enabled", True)
+            ]
+            if not active_peers:
+                active_peers = [c for aid, c in comparison.items() if aid != "ensemble" and c.get("enabled", True)]
+            if active_peers:
+                ensemble_fake = sum(c["prob_fake"] for c in active_peers) / len(active_peers)
+                ensemble_ms = sum(c["latency_ms"] for c in active_peers)
+            else:
+                ensemble_fake = primary_prob_fake
     else:
         weighted_sum = 0.0
         weight_total = 0.0
@@ -998,7 +1013,14 @@ def predict_image():
                 weighted_sum += w * comp["prob_fake"]
                 weight_total += w
                 ensemble_ms += comp["latency_ms"]
-        ensemble_fake = weighted_sum / weight_total if weight_total > 0 else primary_prob_fake
+        if weight_total > 0:
+            ensemble_fake = weighted_sum / weight_total
+        else:
+            active_peers = [
+                c for aid, c in comparison.items()
+                if aid not in ("ensemble", "ela") and c.get("enabled", True)
+            ]
+            ensemble_fake = (sum(c["prob_fake"] for c in active_peers) / len(active_peers)) if active_peers else primary_prob_fake
 
     ensemble_fake = float(max(0.0, min(1.0, ensemble_fake)))
     comparison["ensemble"] = {
@@ -1336,6 +1358,7 @@ def admin_export_logs():
 def admin_dataset_list():
     split_filter = request.args.get("split", "all").lower()
     cat_filter = request.args.get("category", "all").lower()
+    search = request.args.get("search", "").strip().lower()
     splits = ["train", "val"] if split_filter == "all" else ([split_filter] if split_filter in ("train", "val") else ["train"])
     cats = ["real", "fake"] if cat_filter == "all" else ([cat_filter] if cat_filter in ("real", "fake") else ["real"])
 
@@ -1345,17 +1368,27 @@ def admin_dataset_list():
             d = ROOT / "dataset" / sp / cat
             if not d.exists():
                 continue
-            for p in sorted(d.iterdir(), key=lambda x: x.stat().st_mtime, reverse=True):
+            for p in d.iterdir():
                 if not p.is_file() or p.suffix.lower() not in {".jpg", ".jpeg", ".png"}:
                     continue
+                if search and search not in p.name.lower():
+                    continue
+                st = p.stat()
                 items.append({
                     "name": p.name,
                     "split": sp,
                     "category": cat,
-                    "size_kb": round(p.stat().st_size / 1024, 1),
+                    "size_kb": round(st.st_size / 1024, 1),
+                    "mtime": st.st_mtime,
                     "url": f"/api/admin/dataset/image/{sp}/{cat}/{p.name}",
                 })
-    return jsonify(items=items[:150], counts=_count_dataset_split())
+    # Sort globally by newest mtime across all splits & classes so FAKE/user uploads are never buried behind REAL
+    items.sort(key=lambda x: x["mtime"], reverse=True)
+    total_matching = len(items)
+    visible = items[:200]
+    for it in visible:
+        it.pop("mtime", None)
+    return jsonify(items=visible, total_matching=total_matching, counts=_count_dataset_split())
 
 
 @app.get("/api/admin/dataset/image/<split>/<category>/<filename>")
@@ -1597,7 +1630,7 @@ def _collect_labeled_files(split_dir):
 
 
 def _background_train_worker(run_id, arch_name, base_mode, epochs, batch_size, lr, freeze_backbone, use_augment):
-    global training_state
+    global training_state, detector_model, preprocess_pipeline, model_metadata, model_sha256
     import torch
     from torch.utils.data import DataLoader, Dataset
     from modeling import CLASS_TO_IDX, PREPROCESS, preprocessing, rgb_image
@@ -1643,10 +1676,20 @@ def _background_train_worker(run_id, arch_name, base_mode, epochs, batch_size, l
         _log(f"Perangkat: {'GPU Accelerated (CUDA)' if torch.cuda.is_available() else 'CPU Compute Engine'} | Train={len(train_ds)} | Val={len(val_ds)}")
         _log("Pemetaan kelas terverifikasi: REAL=0, FAKE=1 (explicit contract)")
 
-        # Initialize architecture & weights
-        if arch_name == "resnet18" and base_mode == "finetune_active" and (ROOT / "models" / "resnet18_model.pt").exists():
-            model, _, _ = load_validated_cnn_checkpoint(ROOT / "models" / "resnet18_model.pt", train_dev)
-            _log("Memuat bobot checkpoint aktif models/resnet18_model.pt untuk fine-tuning.")
+        # Initialize architecture & weights (always continue from active ResNet-18 checkpoint when fine-tuning!)
+        if arch_name == "resnet18" and base_mode == "finetune_active":
+            cfg_now = storage.get_config()
+            active_rel = cfg_now.get("active_resnet_checkpoint", "models/resnet18_model.pt")
+            active_ckpt_path = ROOT / active_rel
+            if not active_ckpt_path.exists():
+                active_ckpt_path = ROOT / "models" / "resnet18_model.pt"
+                active_rel = "models/resnet18_model.pt"
+            if active_ckpt_path.exists():
+                model, _, _ = load_validated_cnn_checkpoint(active_ckpt_path, train_dev)
+                _log(f"Memuat bobot checkpoint aktif {active_rel} untuk fine-tuning lanjutan.")
+            else:
+                model = build_cnn_architecture(arch_name, pretrained=True).to(train_dev)
+                _log(f"Memuat bobot pretrained ImageNet untuk arsitektur {arch_name}.")
         else:
             model = build_cnn_architecture(arch_name, pretrained=True).to(train_dev)
             _log(f"Memuat bobot pretrained ImageNet untuk arsitektur {arch_name}.")
@@ -1759,8 +1802,25 @@ def _background_train_worker(run_id, arch_name, base_mode, epochs, batch_size, l
         torch.save(payload, ckpt_path)
         _log(f"Checkpoint tersimpan aman di {ckpt_rel} (Best Val Acc: {best_val_acc:.1f}%).")
 
-        # If custom architecture (MobileNetV3 / EfficientNet), register immediately into multi-algorithm registry!
-        if arch_name != "resnet18":
+        # Auto-activate trained checkpoint immediately in memory & persist in SQLite so results never reset!
+        if arch_name == "resnet18":
+            try:
+                act_m, act_tf, act_meta = load_validated_cnn_checkpoint(ckpt_path, device)
+                act_digest = hashlib.sha256(ckpt_path.read_bytes()).hexdigest()
+                with inference_lock:
+                    algorithms_registry["resnet18"].update(
+                        model=act_m, transform=act_tf, metadata=act_meta, sha256=act_digest, checkpoint_path=ckpt_rel, loaded=True
+                    )
+                    if ENGINE == "resnet18":
+                        detector_model = act_m
+                        preprocess_pipeline = act_tf
+                        model_metadata = act_meta
+                        model_sha256 = act_digest
+                storage.update_config({"active_resnet_checkpoint": ckpt_rel})
+                _log(f"Checkpoint ResNet-18 terbaru ({ckpt_rel}) OTOMATIS DIAKTIFKAN & disimpan permanen!")
+            except Exception as act_exc:
+                _log(f"[Warn] Checkpoint tersimpan namun auto-aktivasi dilewati: {act_exc}")
+        else:
             _register_custom_trained_checkpoints(device)
             cfg = storage.get_config()
             enabled = list(cfg.get("enabled_algorithms", []))
