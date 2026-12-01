@@ -564,25 +564,31 @@ def init_model_on_startup():
                 )
                 vit_path = ROOT / "models" / "community_forensics.safetensors"
                 if vit_path.exists():
-                    from community_detector import load_community
-                    v_model, v_tf, v_meta = load_community(vit_path, device)
-                    v_digest = hashlib.sha256(vit_path.read_bytes()).hexdigest()
-                    algorithms_registry["vit"].update(
-                        model=v_model, transform=v_tf, metadata=v_meta, sha256=v_digest, loaded=True
-                    )
+                    try:
+                        from community_detector import load_community
+                        v_model, v_tf, v_meta = load_community(vit_path, device)
+                        v_digest = hashlib.sha256(vit_path.read_bytes()).hexdigest()
+                        algorithms_registry["vit"].update(
+                            model=v_model, transform=v_tf, metadata=v_meta, sha256=v_digest, loaded=True
+                        )
+                    except Exception:
+                        app.logger.warning("ViT Community Forensics preload skipped (missing or incomplete weights)")
             elif ENGINE == "community_forensics":
                 algorithms_registry["vit"].update(
                     model=model, transform=transform, metadata=metadata, sha256=digest, loaded=True
                 )
                 res_path = ROOT / "models" / "resnet18_model.pt"
                 if res_path.exists():
-                    r_model, r_meta = load_checkpoint(res_path, device)
-                    r_tf = preprocessing()
-                    r_digest = hashlib.sha256(res_path.read_bytes()).hexdigest()
-                    r_meta.update(architecture="ResNet18", input_size=224, score_type="temperature_scaled_softmax")
-                    algorithms_registry["resnet18"].update(
-                        model=r_model, transform=r_tf, metadata=r_meta, sha256=r_digest, loaded=True
-                    )
+                    try:
+                        r_model, r_meta = load_checkpoint(res_path, device)
+                        r_tf = preprocessing()
+                        r_digest = hashlib.sha256(res_path.read_bytes()).hexdigest()
+                        r_meta.update(architecture="ResNet18", input_size=224, score_type="temperature_scaled_softmax")
+                        algorithms_registry["resnet18"].update(
+                            model=r_model, transform=r_tf, metadata=r_meta, sha256=r_digest, loaded=True
+                        )
+                    except Exception:
+                        app.logger.warning("ResNet18 peer preload skipped")
             _register_custom_trained_checkpoints(device)
 
             # Preload SOTA 2026 foundation detectors (Smaug-AI & Detectra-OpenFake) when weights exist locally
