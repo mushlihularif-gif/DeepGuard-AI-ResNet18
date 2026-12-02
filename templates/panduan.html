@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Metodologi Forensik — DeepGuard AI</title>
+    <title>Panduan — DeepGuard AI</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,8 +22,8 @@
             <nav class="nav-group">
                 <a href="index.html" class="nav-link">Beranda</a>
                 <a href="deteksi.html" class="nav-link">Deteksi Citra</a>
-                <a href="panduan.html" class="nav-link active">Metodologi</a>
-                <a href="tentang.html" class="nav-link">Arsitektur</a>
+                <a href="panduan.html" class="nav-link active">Panduan</a>
+                <a href="tentang.html" class="nav-link">Benchmark</a>
                 <span class="nav-divider"></span>
                 <a href="deteksi.html" class="btn btn-primary btn-sm">Mulai Deteksi</a>
             </nav>
@@ -33,69 +33,57 @@
     <main class="page-wrap">
         <div class="page-head">
             <div>
-                <div class="page-eyebrow">METODOLOGI DETEKSI &amp; PANDUAN</div>
-                <h1 class="page-title">Alur Kerja &amp; Interpretasi Bukti Forensik</h1>
-                <p class="page-subtitle">
-                    Ringkasan teknis bagaimana DeepGuard AI mengekstrak fitur spasial, spektrum frekuensi, dan bukti kriptografis pada setiap pemindaian.
-                </p>
+                <h1 class="page-title">Cara Menggunakan DeepGuard AI</h1>
+                <p class="page-subtitle">Tiga langkah cepat memeriksa keaslian gambar dan membaca hasilnya.</p>
             </div>
-            <a href="deteksi.html" class="btn btn-primary btn-sm">Buka Ruang Deteksi &rarr;</a>
+            <a href="deteksi.html" class="btn btn-primary btn-sm">Buka Deteksi &rarr;</a>
         </div>
 
-        <!-- 3-Step Pipeline -->
+        <!-- 3 Simple Steps -->
         <section class="grid-3" style="margin-bottom: 20px;">
             <div class="cap-card">
-                <div class="cap-num">TAHAP 01 / VALIDASI &amp; HASH</div>
-                <h3 class="cap-title">Normalisasi In-Memory</h3>
-                <p class="cap-desc">
-                    Berkas JPG/PNG (maks. 10 MB, 25 MP) diverifikasi strukturnya di RAM, dihitung digest SHA-256, dan disesuaikan orientasi EXIF tanpa menyimpan data ke disk.
-                </p>
+                <div class="cap-num">LANGKAH 01</div>
+                <h3 class="cap-title">Unggah Gambar</h3>
+                <p class="cap-desc">Pilih atau tarik berkas JPG/PNG (maks. 10 MB) ke kotak pratinjau. Gambar tidak disimpan di server.</p>
             </div>
             <div class="cap-card">
-                <div class="cap-num">TAHAP 02 / MULTI-ENGINE</div>
-                <h3 class="cap-title">Inferensi Neural &amp; Sinyal</h3>
-                <p class="cap-desc">
-                    Citra diproses paralel oleh model CNN (ResNet-18), Vision Transformer (ViT-S/16), serta modul sinyal Error Level Analysis dan 2D Fast Fourier Transform.
-                </p>
+                <div class="cap-num">LANGKAH 02</div>
+                <h3 class="cap-title">Pilih Algoritma &amp; Pindai</h3>
+                <p class="cap-desc">Gunakan <strong>Ensemble SOTA</strong> (rekomendasi paling akurat) atau pilih algoritma lain, lalu klik <strong>Pindai Gambar</strong>.</p>
             </div>
             <div class="cap-card">
-                <div class="cap-num">TAHAP 03 / VERIFIKASI BUKTI</div>
-                <h3 class="cap-title">C2PA &amp; Peta Grad-CAM</h3>
-                <p class="cap-desc">
-                    Sistem memverifikasi manifest C2PA secara offline dan merender peta aktivasi Grad-CAM, ELA, dan 2D-FFT agar alasan keputusan terlihat transparan.
-                </p>
+                <div class="cap-num">LANGKAH 03</div>
+                <h3 class="cap-title">Lihat Skor &amp; Bandingkan</h3>
+                <p class="cap-desc">Hasil langsung menampilkan status <strong>Foto Asli</strong> atau <strong>Gambar AI</strong>. Klik kartu algoritma lain untuk membandingkan secara instan.</p>
             </div>
         </section>
 
-        <!-- Visual Overlays & Signal Explanation -->
-        <section class="grid-2" style="margin-bottom: 20px;">
+        <!-- Concise Guide & Specs -->
+        <section class="grid-2">
             <div class="panel">
                 <div class="panel-head">
-                    <h2 class="panel-title">Membaca Lapisan Visual Forensik</h2>
-                    <span class="chip">INTERACTIVE OVERLAY</span>
+                    <h2 class="panel-title">Lapisan Tampilan Pratinjau</h2>
+                    <span class="chip">OPSIONAL</span>
                 </div>
                 <div class="panel-body">
                     <div class="finding-list" style="margin-bottom: 0;">
                         <div class="finding-item st-info">
                             <div class="finding-top">
-                                <span class="finding-title">Grad-CAM (Peta Aktivasi CNN)</span>
-                                <span class="finding-metric">Layer4</span>
+                                <span class="finding-title">Peta Fokus</span>
                             </div>
-                            <div class="finding-detail">Menyoroti wilayah piksel yang paling memengaruhi skor klasifikasi ResNet-18 atau model CNN terlatih. Area merah/oranye menandakan kontribusi tertinggi.</div>
+                            <div class="finding-detail">Menandai area gambar (merah/kuning) yang paling memengaruhi penilaian model.</div>
                         </div>
                         <div class="finding-item st-warn">
                             <div class="finding-top">
-                                <span class="finding-title">Peta ELA (Error Level Analysis)</span>
-                                <span class="finding-metric">JPEG Q90</span>
+                                <span class="finding-title">Kompresi</span>
                             </div>
-                            <div class="finding-detail">Mengukur perbedaan kompresi setelah penyimpanan ulang JPEG 90%. Citra asli umumnya memiliki distribusi error merata, sementara area editan menunjukkan kontras tajam.</div>
+                            <div class="finding-detail">Menampilkan perbedaan tingkat kompresi antar bagian gambar untuk melihat potensi editan.</div>
                         </div>
                         <div class="finding-item st-ok">
                             <div class="finding-top">
-                                <span class="finding-title">Spektrum Frekuensi 2D-FFT</span>
-                                <span class="finding-metric">256×256 Log</span>
+                                <span class="finding-title">Frekuensi</span>
                             </div>
-                            <div class="finding-detail">Memetakan komponen frekuensi spasial. Generator difusi &amp; upsampler sering meninggalkan lonjakan energi periodik di frekuensi menengah-tinggi (nilai z tinggi).</div>
+                            <div class="finding-detail">Menampilkan pola frekuensi halus yang kerap muncul pada gambar hasil generator AI.</div>
                         </div>
                     </div>
                 </div>
@@ -103,32 +91,32 @@
 
             <div class="panel">
                 <div class="panel-head">
-                    <h2 class="panel-title">Spesifikasi Input &amp; Keamanan</h2>
-                    <span class="chip chip-real">ZERO-RETENTION</span>
+                    <h2 class="panel-title">Ketentuan Berkas &amp; Privasi</h2>
+                    <span class="chip chip-real">AMAN</span>
                 </div>
                 <div class="panel-body">
                     <div class="table-wrap">
                         <table class="data-table">
                             <tbody>
                                 <tr>
-                                    <td style="color: var(--text-secondary);">Format Didukung</td>
-                                    <td class="mono">JPEG (.jpg, .jpeg), PNG (.png)</td>
+                                    <td style="color: var(--text-secondary);">Format Gambar</td>
+                                    <td class="mono">JPG, JPEG, PNG</td>
                                 </tr>
                                 <tr>
-                                    <td style="color: var(--text-secondary);">Batas Ukuran &amp; Resolusi</td>
-                                    <td class="mono">Maks. 10 MB · Min. 32 px · Maks. 25 MP</td>
+                                    <td style="color: var(--text-secondary);">Ukuran Maksimal</td>
+                                    <td class="mono">10 MB</td>
                                 </tr>
                                 <tr>
-                                    <td style="color: var(--text-secondary);">Ambang Keputusan Aktif</td>
-                                    <td class="mono">{{ '%.0f%%'|format(model_info.decision_threshold * 100) }} (konfigurasi administrator)</td>
+                                    <td style="color: var(--text-secondary);">Ambang Keputusan</td>
+                                    <td class="mono">{{ '%.0f%%'|format(model_info.decision_threshold * 100) }}</td>
                                 </tr>
                                 <tr>
-                                    <td style="color: var(--text-secondary);">Verifikasi Kredensial C2PA</td>
-                                    <td class="mono">Offline Trust Anchor (tanpa panggilan eksternal)</td>
+                                    <td style="color: var(--text-secondary);">Tanda Tangan AI (C2PA)</td>
+                                    <td class="mono">Otomatis dicek jika ada</td>
                                 </tr>
                                 <tr>
-                                    <td style="color: var(--text-secondary);">Penyimpanan Gambar User</td>
-                                    <td class="mono" style="color: var(--real);">0 Byte (RAM InMemoryRequest)</td>
+                                    <td style="color: var(--text-secondary);">Penyimpanan Gambar</td>
+                                    <td class="mono" style="color: var(--real);">0 Byte (tidak disimpan)</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -140,8 +128,8 @@
 
     <footer class="site-footer">
         <div class="footer-inner">
-            <span><strong>DeepGuard AI</strong> &bull; Platform Forensik Citra Digital &amp; Verifikasi Generative AI</span>
-            <span class="mono">Multi-Algorithm Detection &bull; C2PA Offline &bull; <a href="/admin/login" style="color: var(--text-secondary); text-decoration: underline;">Portal Admin</a></span>
+            <span><strong>DeepGuard AI</strong> &bull; Deteksi Keaslian Citra Digital</span>
+            <span class="mono">0 Byte Retention &bull; <a href="/admin/login" style="color: var(--text-secondary); text-decoration: underline;">Portal Admin</a></span>
         </div>
     </footer>
 

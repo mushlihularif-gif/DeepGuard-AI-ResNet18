@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ruang Deteksi Citra — DeepGuard AI</title>
+    <title>Deteksi Citra — DeepGuard AI</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,22 +22,19 @@
             <nav class="nav-group">
                 <a href="index.html" class="nav-link">Beranda</a>
                 <a href="deteksi.html" class="nav-link active">Deteksi Citra</a>
-                <a href="panduan.html" class="nav-link">Metodologi</a>
-                <a href="tentang.html" class="nav-link">Arsitektur</a>
+                <a href="panduan.html" class="nav-link">Panduan</a>
+                <a href="tentang.html" class="nav-link">Benchmark</a>
             </nav>
         </div>
     </header>
 
     <main class="page-wrap">
 
-        <!-- Page Header -->
+        <!-- Compact Workspace Header -->
         <div class="page-head">
             <div>
-                <div class="page-eyebrow">ANALISIS FORENSIK CITRA DIGITAL</div>
-                <h1 class="page-title">Ruang Deteksi &amp; Komparasi Multi-Algoritma</h1>
-                <p class="page-subtitle">
-                    Pilih mesin deteksi, unggah citra pada panel tunggal di bawah, dan tinjau hasil probabilitas nyata beserta peta visual Grad-CAM, ELA, dan 2D-FFT.
-                </p>
+                <h1 class="page-title">Deteksi Keaslian Citra</h1>
+                <p class="page-subtitle">Unggah gambar, pilih algoritma, dan lihat hasilnya secara instan.</p>
             </div>
             <div style="display: flex; gap: 8px; align-items: center;">
                 <span class="chip" id="hardwareChip">{{ model_info.device_name }}</span>
@@ -45,16 +42,16 @@
             </div>
         </div>
 
-        <!-- Upgraded Interactive Algorithm Command Deck (Synced live with Admin Settings) -->
+        <!-- Clean Algorithm Command Deck -->
         <section class="algo-deck" aria-label="Pemilihan Algoritma Deteksi">
             <div class="algo-deck-head">
                 <div class="algo-deck-title">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
-                    <span>Pilih Mesin Deteksi &amp; Algoritma</span>
+                    <span>Pilih Algoritma</span>
                 </div>
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                    <span class="chip chip-real" id="algoCountChip">{{ model_info.enabled_count }} MESIN AKTIF</span>
-                    <span class="mono" style="font-size: 11px; color: var(--text-muted);" id="algoSwitchHint">Pilih sebelum atau sesudah pindai untuk perbandingan instan</span>
+                    <span class="chip chip-real" id="algoCountChip">{{ model_info.enabled_count }} AKTIF</span>
+                    <span class="mono" style="font-size: 11px; color: var(--text-muted);" id="algoSwitchHint">Klik kartu untuk beralih instan</span>
                 </div>
             </div>
 
@@ -64,9 +61,7 @@
                         class="algo-card algo-tab {% if algo.is_default %}active{% endif %}"
                         data-algo="{{ algo.id }}"
                         data-name="{{ algo.name }}"
-                        data-desc="{{ algo.description }}"
-                        data-input="{{ algo.input_size }}"
-                        data-gradcam="{{ '1' if algo.supports_gradcam else '0' }}">
+                        data-input="{{ algo.input_size }}">
                     <div class="algo-card-top">
                         <span class="algo-card-name">
                             <span class="algo-active-dot"></span>
@@ -90,29 +85,20 @@
                 </button>
                 {% endfor %}
             </div>
-
-            <div class="algo-summary-bar" id="algoSummaryBar">
-                <span id="algoSummaryDesc">
-                    {% for algo in model_info.available_algorithms %}{% if algo.is_default %}<strong>{{ algo.name }}:</strong> {{ algo.description }}{% endif %}{% endfor %}
-                </span>
-                <span class="mono" id="algoSummarySpec" style="font-size: 11px; color: var(--text-muted);">
-                    Ambang Keputusan: {{ '%.0f%%'|format(model_info.decision_threshold * 100) }}
-                </span>
-            </div>
         </section>
 
-        <!-- Symmetrical Two-Column Forensic Workspace -->
+        <!-- Symmetrical Two-Column Workspace -->
         <div class="workspace-grid">
 
-            <!-- LEFT COLUMN: UNIFIED UPLOAD + PREVIEW + LASER SCANNER + VISUAL OVERLAYS -->
+            <!-- LEFT COLUMN: UNIFIED UPLOAD + PREVIEW + LASER SCANNER -->
             <div class="workspace-left">
                 <div class="panel">
                     <div class="panel-head">
                         <h2 class="panel-title">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-                            Citra Uji &amp; Pemindai Visual
+                            Gambar Uji
                         </h2>
-                        <span class="chip" id="viewportStatusChip">SIAP UNGGAH</span>
+                        <span class="chip" id="viewportStatusChip">SIAP</span>
                     </div>
 
                     <div class="panel-body">
@@ -120,67 +106,58 @@
 
                         <input type="file" id="fileInput" name="image" accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="hidden">
 
-                        <!-- UNIFIED UPLOAD + PREVIEW + SCAN VIEWPORT (SATU WADAH TUNGGAL) -->
-                        <div id="mediaViewport" class="media-viewport" tabindex="0" role="button" aria-label="Unggah atau lihat citra uji">
+                        <!-- UNIFIED UPLOAD + PREVIEW + SCAN VIEWPORT -->
+                        <div id="mediaViewport" class="media-viewport" tabindex="0" role="button" aria-label="Unggah atau lihat gambar uji">
                             <div class="vp-corner tl"></div>
                             <div class="vp-corner tr"></div>
                             <div class="vp-corner bl"></div>
                             <div class="vp-corner br"></div>
 
-                            <!-- State 1: Empty Dropzone Prompt -->
                             <div id="uploadPrompt" class="upload-prompt">
                                 <div class="upload-prompt-icon">
                                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                                 </div>
-                                <div class="upload-prompt-title">Tarik &amp; lepas citra di sini, atau klik untuk memilih</div>
-                                <div class="upload-prompt-sub">Pratinjau dan animasi pemindaian akan berjalan langsung pada area ini.</div>
-                                <div class="upload-prompt-meta">JPG / PNG &bull; Maks. 10 MB &bull; Pemrosesan In-Memory</div>
+                                <div class="upload-prompt-title">Tarik &amp; lepas gambar, atau klik di sini</div>
+                                <div class="upload-prompt-meta">JPG / PNG &bull; Maks. 10 MB</div>
                             </div>
 
-                            <!-- State 2/3/4: Uploaded Image / Forensic Overlay -->
-                            <img id="previewImage" class="viewport-image hidden" src="" alt="Pratinjau citra uji">
+                            <img id="previewImage" class="viewport-image hidden" src="" alt="Pratinjau gambar uji">
 
-                            <!-- Floating Replace / Reset Controls (Visible when image is loaded) -->
                             <div id="vpFloatActions" class="vp-float-actions hidden">
                                 <button type="button" id="btnReplaceImg" class="vp-float-btn">Ganti</button>
                                 <button type="button" id="btnClearImg" class="vp-float-btn">Reset</button>
                             </div>
 
-                            <!-- Scanning Overlay & Beam (Visible strictly during active inference) -->
                             <div id="scanVeil" class="scan-overlay-veil hidden"></div>
                             <div id="scanBeam" class="scan-beam hidden"></div>
                             <div id="scanHudPill" class="scan-hud-pill hidden">
                                 <span class="spinner-sm"></span>
-                                <span id="scanHudText">MEMINDAI FITUR SPASIAL...</span>
+                                <span id="scanHudText">MEMINDAI GAMBAR...</span>
                             </div>
                         </div>
 
-                        <!-- Visual Forensic Layer Switcher (Real Computed Overlays) -->
+                        <!-- Clean Visual Layer Switcher -->
                         <div class="layer-switcher" id="layerSwitcher">
-                            <button type="button" class="layer-btn active" data-layer="original" id="layerOriginal" disabled>Citra Asli</button>
-                            <button type="button" class="layer-btn" data-layer="gradcam" id="layerGradcam" disabled>Grad-CAM</button>
-                            <button type="button" class="layer-btn" data-layer="ela" id="layerEla" disabled>Peta ELA</button>
-                            <button type="button" class="layer-btn" data-layer="fft" id="layerFft" disabled>2D-FFT</button>
+                            <button type="button" class="layer-btn active" data-layer="original" id="layerOriginal" disabled>Asli</button>
+                            <button type="button" class="layer-btn" data-layer="gradcam" id="layerGradcam" disabled>Peta Fokus</button>
+                            <button type="button" class="layer-btn" data-layer="ela" id="layerEla" disabled>Kompresi</button>
+                            <button type="button" class="layer-btn" data-layer="fft" id="layerFft" disabled>Frekuensi</button>
                         </div>
-                        <div id="layerCaption" class="layer-caption">Unggah citra lalu jalankan pemindaian untuk melihat peta Grad-CAM, ELA, dan spektrum 2D-FFT.</div>
+                        <div id="layerCaption" class="layer-caption"></div>
 
-                        <!-- Compact File Telemetry Strip -->
-                        <div class="meta-strip">
+                        <!-- Minimal File Info Strip (Only what users care about) -->
+                        <div class="meta-strip" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
                             <div class="meta-cell">
-                                <div class="meta-cell-k">Nama Berkas</div>
+                                <div class="meta-cell-k">Berkas</div>
                                 <div class="meta-cell-v" id="metaFileName">—</div>
                             </div>
                             <div class="meta-cell">
-                                <div class="meta-cell-k">Resolusi &amp; Format</div>
+                                <div class="meta-cell-k">Resolusi</div>
                                 <div class="meta-cell-v" id="metaFileDim">—</div>
                             </div>
                             <div class="meta-cell">
-                                <div class="meta-cell-k">Ukuran Berkas</div>
+                                <div class="meta-cell-k">Ukuran</div>
                                 <div class="meta-cell-v" id="metaFileSize">—</div>
-                            </div>
-                            <div class="meta-cell">
-                                <div class="meta-cell-k">SHA-256 Digest</div>
-                                <div class="meta-cell-v" id="metaFileHash">—</div>
                             </div>
                         </div>
 
@@ -188,118 +165,109 @@
                         <div class="action-row">
                             <button type="button" id="btnAnalyze" class="btn btn-primary" style="flex: 1;" disabled>
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                                <span id="btnAnalyzeLabel">Pindai Citra</span>
+                                <span id="btnAnalyzeLabel">Pindai Gambar</span>
                             </button>
                             <button type="button" id="btnReset" class="btn btn-secondary">Reset</button>
                         </div>
 
-                        <!-- Quick Built-in Samples (from local dataset/) -->
+                        <!-- Quick Test Samples -->
                         <div class="sample-strip">
-                            <span class="sample-label">Sampel Uji Cepat:</span>
+                            <span class="sample-label">Coba Cepat:</span>
                             <div style="display: flex; gap: 6px;">
-                                <button type="button" id="btnSampleReal" class="btn btn-ghost btn-sm">Contoh Foto Asli</button>
-                                <button type="button" id="btnSampleFake" class="btn btn-ghost btn-sm">Contoh Sintetis AI</button>
+                                <button type="button" id="btnSampleReal" class="btn btn-ghost btn-sm">Foto Asli</button>
+                                <button type="button" id="btnSampleFake" class="btn btn-ghost btn-sm">Gambar AI</button>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- RIGHT COLUMN: VERDICT, READ-ONLY PROPORTIONAL BAR, KEY EVIDENCE & MULTI-ALGORITHM MATRIX -->
+            <!-- RIGHT COLUMN: CLEAN VERDICT, PROPORTIONAL BAR & ALGORITHM COMPARISON -->
             <div class="workspace-right">
                 <div class="panel">
                     <div class="panel-head">
                         <h2 class="panel-title">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                            Hasil Analisis Forensik
+                            Hasil Deteksi
                         </h2>
-                        <span class="chip" id="resultAlgoChip">MENUNGGU INPUT</span>
+                        <span class="chip" id="resultAlgoChip">MENUNGGU</span>
                     </div>
 
                     <div class="panel-body">
 
-                        <!-- Empty State -->
+                        <!-- Minimal Empty State -->
                         <div id="emptyResultState" class="empty-result">
                             <div class="empty-result-icon">
                                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
                             </div>
-                            <h3>Belum Ada Citra yang Dianalisis</h3>
-                            <p>
-                                Pilih berkas gambar pada kotak di sebelah kiri, pilih algoritma yang diinginkan, lalu klik <strong>Pindai Citra</strong> untuk melihat skor probabilitas nyata dan bukti forensik.
-                            </p>
-                            <div class="empty-checklist">
-                                <span class="chip">Skor Probabilitas Nyata</span>
-                                <span class="chip">Grad-CAM + ELA + 2D-FFT</span>
-                                <span class="chip">Komparasi Antar Algoritma</span>
-                            </div>
+                            <h3>Siap Memindai</h3>
+                            <p>Unggah gambar di sebelah kiri lalu klik <strong>Pindai Gambar</strong>.</p>
                         </div>
 
-                        <!-- Active Result Panel -->
+                        <!-- Active Result Panel (Clean & Jargon-Free) -->
                         <div id="activeResultPanel" class="hidden">
 
-                            <!-- 1. Decisive Verdict Banner -->
+                            <!-- 1. Clear Verdict Banner -->
                             <div id="verdictBanner" class="verdict-banner state-real">
                                 <div>
-                                    <span id="verdictBadge" class="chip chip-real">TERDETEKSI NON-AI</span>
+                                    <span id="verdictBadge" class="chip chip-real">FOTO ASLI</span>
                                     <div id="verdictTitle" class="verdict-title">Foto Asli (Non-AI)</div>
                                     <p id="verdictDesc" class="verdict-desc">—</p>
                                 </div>
                                 <div class="verdict-primary-score">
                                     <div id="verdictScoreNum" class="verdict-score-num">0,0%</div>
-                                    <div id="verdictScoreCaption" class="verdict-score-caption">SKOR KELAS</div>
+                                    <div id="verdictScoreCaption" class="verdict-score-caption">KEYAKINAN</div>
                                 </div>
                             </div>
 
-                            <!-- Optional C2PA Provenance Banner (shown distinctly when C2PA manifest is verified) -->
+                            <!-- Optional C2PA Banner (ONLY shown when a valid AI signature exists) -->
                             <div id="c2paBanner" class="alert alert-warn hidden">
                                 <div>
-                                    <strong>Kredensial Kriptografis C2PA Terverifikasi:</strong>
+                                    <strong>Tanda Tangan Digital AI (C2PA):</strong>
                                     <span id="c2paBannerText"></span>
                                 </div>
                             </div>
 
-                            <!-- 2. Read-Only Analytical Split Telemetry Bar (ZERO DRAGGABLE SLIDER!) -->
+                            <!-- 2. Read-Only Proportional Split Bar -->
                             <div class="prob-block">
                                 <div class="prob-header-grid">
                                     <div>
-                                        <div class="prob-stat-label">Probabilitas Asli (Non-AI)</div>
+                                        <div class="prob-stat-label">Foto Asli</div>
                                         <div id="probRealVal" class="prob-stat-val" style="color: var(--real);">0,0%</div>
                                     </div>
                                     <div>
-                                        <div class="prob-stat-label">Probabilitas Generative AI</div>
+                                        <div class="prob-stat-label">Buatan AI</div>
                                         <div id="probFakeVal" class="prob-stat-val" style="color: var(--fake);">0,0%</div>
                                     </div>
                                     <div style="text-align: right;">
-                                        <div class="prob-stat-label">Waktu Komputasi</div>
+                                        <div class="prob-stat-label">Waktu</div>
                                         <div id="inferTimeVal" class="prob-stat-val" style="color: var(--accent);">0 ms</div>
                                     </div>
                                 </div>
 
-                                <div class="split-bar-wrap" aria-label="Distribusi probabilitas Non-AI dibanding Generative AI">
+                                <div class="split-bar-wrap" aria-label="Perbandingan skor Foto Asli vs Buatan AI">
                                     <div class="split-bar-track">
                                         <div id="splitRealSeg" class="split-seg-real" style="width: 50%;"></div>
                                         <div id="splitFakeSeg" class="split-seg-fake" style="width: 50%;"></div>
                                     </div>
-                                    <div id="splitThresholdLine" class="split-threshold-line" style="left: 50%;" title="Ambang batas klasifikasi"></div>
+                                    <div id="splitThresholdLine" class="split-threshold-line" style="left: 50%;" title="Ambang batas keputusan"></div>
                                 </div>
                                 <div class="split-ruler">
-                                    <span>0% (Asli Penuh)</span>
+                                    <span>0% Asli</span>
                                     <span id="splitThresholdLabel">Ambang 50%</span>
-                                    <span>100% (Sintetis AI)</span>
+                                    <span>100% AI</span>
                                 </div>
                             </div>
 
-                            <!-- 3. Concise, Real Key Findings (Alasan Utama Deteksi) -->
-                            <div class="section-subhead">
-                                <span>Ringkasan Bukti Forensik (Poin Utama)</span>
-                                <span id="signalReadoutTag" class="mono" style="font-size: 10.5px; color: var(--text-muted); text-transform: none;">—</span>
+                            <!-- 3. Simple Plain-Language Consensus Strip (Replaces technical jargon wall) -->
+                            <div id="consensusStrip" class="alert alert-info" style="margin-bottom: 16px; align-items: center; justify-content: space-between;">
+                                <span id="consensusText" style="font-size: 12.5px;">—</span>
                             </div>
-                            <div id="findingsList" class="finding-list"></div>
 
-                            <!-- 4. Multi-Algorithm Comparison Table (Interactive!) -->
+                            <!-- 4. Multi-Algorithm Comparison Table -->
                             <div class="section-subhead">
-                                <span>Perbandingan Hasil Antar Algoritma</span>
-                                <span style="font-size: 10.5px; color: var(--text-muted); text-transform: none; font-family: var(--font-sans);">Klik baris untuk beralih tampilan model</span>
+                                <span>Perbandingan Antar Algoritma</span>
+                                <span style="font-size: 10.5px; color: var(--text-muted); text-transform: none; font-family: var(--font-sans);">Klik baris untuk melihat hasil model</span>
                             </div>
                             <div class="table-wrap" style="margin-bottom: 14px;">
                                 <table class="data-table">
@@ -308,7 +276,6 @@
                                             <th>Algoritma</th>
                                             <th>Asli</th>
                                             <th>AI</th>
-                                            <th>Latensi</th>
                                             <th>Keputusan</th>
                                         </tr>
                                     </thead>
@@ -316,13 +283,10 @@
                                 </table>
                             </div>
 
-                            <!-- Result Utilities -->
+                            <!-- Minimal Result Actions -->
                             <div class="action-row" style="margin-top: 8px;">
-                                <button type="button" id="btnCopyReport" class="btn btn-secondary btn-sm" style="flex: 1;">
-                                    <span id="copyReportLabel">Salin Ringkasan Forensik</span>
-                                </button>
+                                <button type="button" id="btnNewScan" class="btn btn-secondary btn-sm" style="flex: 1;">Uji Gambar Lain</button>
                                 <button type="button" id="btnDownloadJson" class="btn btn-ghost btn-sm">Unduh JSON</button>
-                                <button type="button" id="btnNewScan" class="btn btn-ghost btn-sm">Uji Gambar Lain</button>
                             </div>
 
                         </div>
@@ -336,8 +300,8 @@
 
     <footer class="site-footer">
         <div class="footer-inner">
-            <span><strong>DeepGuard AI</strong> &bull; Platform Forensik Citra Digital &amp; Verifikasi Generative AI</span>
-            <span class="mono">Pemrosesan In-Memory &bull; <a href="/admin/login" style="color: var(--text-secondary); text-decoration: underline;">Portal Admin</a></span>
+            <span><strong>DeepGuard AI</strong> &bull; Deteksi Keaslian Citra Digital</span>
+            <span class="mono">0 Byte Retention &bull; <a href="/admin/login" style="color: var(--text-secondary); text-decoration: underline;">Portal Admin</a></span>
         </div>
     </footer>
 
@@ -359,14 +323,12 @@
         const metaFileName = document.getElementById('metaFileName');
         const metaFileDim = document.getElementById('metaFileDim');
         const metaFileSize = document.getElementById('metaFileSize');
-        const metaFileHash = document.getElementById('metaFileHash');
 
         const btnAnalyze = document.getElementById('btnAnalyze');
         const btnAnalyzeLabel = document.getElementById('btnAnalyzeLabel');
         const btnReset = document.getElementById('btnReset');
         const emptyResultState = document.getElementById('emptyResultState');
         const activeResultPanel = document.getElementById('activeResultPanel');
-        const algoTabsWrap = document.getElementById('algoTabs');
 
         const layerOriginal = document.getElementById('layerOriginal');
         const layerGradcam = document.getElementById('layerGradcam');
@@ -410,7 +372,7 @@
             scanVeil.classList.toggle('hidden', !active);
             scanBeam.classList.toggle('hidden', !active);
             scanHudPill.classList.toggle('hidden', !active);
-            viewportStatusChip.textContent = active ? 'MEMINDAI...' : (currentValidFile ? 'CITRA SIAP' : 'SIAP UNGGAH');
+            viewportStatusChip.textContent = active ? 'MEMINDAI...' : (currentValidFile ? 'SIAP PINDAI' : 'SIAP');
             viewportStatusChip.className = active ? 'chip chip-accent' : (currentValidFile ? 'chip chip-real' : 'chip');
         }
 
@@ -420,7 +382,7 @@
                 b.classList.remove('active');
             });
             layerOriginal.classList.add('active');
-            layerCaption.textContent = 'Unggah citra lalu jalankan pemindaian untuk melihat peta Grad-CAM, ELA, dan spektrum 2D-FFT.';
+            layerCaption.textContent = '';
         }
 
         function setActiveLayer(layerName) {
@@ -430,17 +392,16 @@
 
             if (layerName === 'original') {
                 previewImage.src = originalPreviewUrl;
-                layerCaption.textContent = 'Menampilkan citra asli tanpa modifikasi piksel.';
+                layerCaption.textContent = '';
             } else if (layerName === 'gradcam' && lastResponse?.visuals?.gradcam_overlay) {
                 previewImage.src = lastResponse.visuals.gradcam_overlay;
-                const reg = lastResponse.visuals.gradcam_region || 'tengah';
-                layerCaption.textContent = 'Grad-CAM CNN: area merah/kuning menunjukkan wilayah piksel paling berpengaruh (puncak di area ' + reg + ').';
+                layerCaption.textContent = 'Area merah/kuning menandakan bagian gambar yang paling memengaruhi penilaian AI.';
             } else if (layerName === 'ela' && lastResponse?.visuals?.ela_map) {
                 previewImage.src = lastResponse.visuals.ela_map;
-                layerCaption.textContent = 'Error Level Analysis (JPEG Q90): area terang menandakan deviasi kuantisasi kompresi lebih tinggi.';
+                layerCaption.textContent = 'Area yang lebih terang menunjukkan perbedaan tingkat kompresi gambar.';
             } else if (layerName === 'fft' && lastResponse?.visuals?.fft_spectrum) {
                 previewImage.src = lastResponse.visuals.fft_spectrum;
-                layerCaption.textContent = 'Spektrum Frekuensi 2D-FFT (skala log): pusat = frekuensi rendah, tepi = frekuensi tinggi & pola kisi periodik.';
+                layerCaption.textContent = 'Pola frekuensi visual untuk mendeteksi jejak generator gambar.';
             }
         }
 
@@ -457,45 +418,16 @@
             });
         }
 
-        function updateAlgoSummaryFromCard(btn) {
-            const descEl = document.getElementById('algoSummaryDesc');
-            if (!btn || !descEl) return;
-            descEl.textContent = '';
-            const strong = document.createElement('strong');
-            strong.textContent = (btn.dataset.name || btn.dataset.algo || 'Model') + ': ';
-            descEl.appendChild(strong);
-            descEl.appendChild(document.createTextNode(btn.dataset.desc || 'Mesin deteksi forensik citra aktif.'));
-        }
-
         function switchDisplayedAlgorithm(algoId) {
             activeAlgorithm = algoId;
-            let matchedBtn = null;
             document.querySelectorAll('.algo-tab').forEach(t => {
-                const isMatch = t.dataset.algo === algoId;
-                t.classList.toggle('active', isMatch);
-                if (isMatch) matchedBtn = t;
+                t.classList.toggle('active', t.dataset.algo === algoId);
             });
-            if (matchedBtn) updateAlgoSummaryFromCard(matchedBtn);
 
-            // Instant 0ms switch using already-computed comparison scores when available!
             if (lastResponse && lastResponse.comparison && lastResponse.comparison[algoId]) {
                 const row = lastResponse.comparison[algoId];
                 const threshold = Number(lastResponse.decision_threshold || activeThreshold || 0.5);
                 const rowIsFake = row.prob_fake >= threshold;
-                const updatedFindings = (lastResponse.key_findings || []).map((f, idx) => {
-                    if (idx === 0 && (f.category === 'Klasifikasi' || f.category === 'Konsensus')) {
-                        return {
-                            ...f,
-                            status: rowIsFake ? 'warn' : 'ok',
-                            title: 'Klasifikasi ' + row.name,
-                            metric: fmtPct(row.prob_fake) + ' AI / ' + fmtPct(row.prob_real) + ' Asli',
-                            detail: rowIsFake
-                                ? 'Mesin ' + row.name + ' mendeteksi pola sintetis Generative AI melampaui ambang ' + Math.round(threshold * 100) + '%.'
-                                : 'Mesin ' + row.name + ' mengklasifikasikan citra sebagai non-AI / foto alami di bawah ambang ' + Math.round(threshold * 100) + '%.',
-                        };
-                    }
-                    return f;
-                });
                 const switched = {
                     ...lastResponse,
                     algorithm: algoId,
@@ -504,7 +436,6 @@
                     prob_fake: row.prob_fake,
                     inference_ms: row.latency_ms,
                     binary_verdict: lastResponse.label === 'AI_DISCLOSED' ? 'AI_DISCLOSED' : (rowIsFake ? 'FAKE' : 'REAL'),
-                    key_findings: updatedFindings,
                 };
                 renderPredictionResult(switched);
                 return;
@@ -533,13 +464,12 @@
             metaFileName.textContent = '—';
             metaFileDim.textContent = '—';
             metaFileSize.textContent = '—';
-            metaFileHash.textContent = '—';
             btnAnalyze.disabled = true;
-            btnAnalyzeLabel.textContent = 'Pindai Citra';
+            btnAnalyzeLabel.textContent = 'Pindai Gambar';
 
             emptyResultState.classList.remove('hidden');
             activeResultPanel.classList.add('hidden');
-            document.getElementById('resultAlgoChip').textContent = 'MENUNGGU INPUT';
+            document.getElementById('resultAlgoChip').textContent = 'MENUNGGU';
             document.getElementById('resultAlgoChip').className = 'chip';
             resetVisualLayers();
         }
@@ -571,8 +501,7 @@
             currentValidFile = file;
             metaFileName.textContent = file.name;
             metaFileSize.textContent = formatBytes(file.size);
-            metaFileDim.textContent = 'Membaca dimensi...';
-            metaFileHash.textContent = 'Dihitung saat pindai';
+            metaFileDim.textContent = '...';
 
             const reader = new FileReader();
             reader.onload = function(evt) {
@@ -580,8 +509,7 @@
                 originalPreviewUrl = evt.target.result;
                 previewImage.onload = function() {
                     if (previewImage.src === originalPreviewUrl) {
-                        const fmt = (file.type || 'image/jpeg').replace('image/', '').toUpperCase();
-                        metaFileDim.textContent = previewImage.naturalWidth + ' × ' + previewImage.naturalHeight + ' px (' + fmt + ')';
+                        metaFileDim.textContent = previewImage.naturalWidth + ' × ' + previewImage.naturalHeight + ' px';
                     }
                 };
                 previewImage.src = originalPreviewUrl;
@@ -589,16 +517,15 @@
                 uploadPrompt.classList.add('hidden');
                 vpFloatActions.classList.remove('hidden');
                 mediaViewport.classList.add('has-image');
-                viewportStatusChip.textContent = 'CITRA SIAP';
+                viewportStatusChip.textContent = 'SIAP PINDAI';
                 viewportStatusChip.className = 'chip chip-real';
                 layerOriginal.disabled = false;
                 btnAnalyze.disabled = false;
-                btnAnalyzeLabel.textContent = 'Pindai Citra';
+                btnAnalyzeLabel.textContent = 'Pindai Gambar';
             };
             reader.readAsDataURL(file);
         }
 
-        // Unified viewport interactions
         mediaViewport.addEventListener('click', (e) => {
             if (e.target.closest('#vpFloatActions')) return;
             if (!currentValidFile) fileInput.click();
@@ -620,7 +547,6 @@
             if (e.dataTransfer.files && e.dataTransfer.files[0]) handleSelectedFile(e.dataTransfer.files[0]);
         });
 
-        // Algorithm Card Selection (Instant 0ms switch if already scanned)
         function bindAlgorithmTab(btn) {
             btn.addEventListener('click', () => {
                 switchDisplayedAlgorithm(btn.dataset.algo);
@@ -628,12 +554,11 @@
         }
         document.querySelectorAll('.algo-tab').forEach(bindAlgorithmTab);
 
-        // Quick Samples
         async function loadQuickSample(kind, name) {
             hideError();
             try {
                 const res = await fetch('/api/sample/' + kind);
-                if (!res.ok) throw new Error('Sampel tidak tersedia di dataset lokal.');
+                if (!res.ok) throw new Error('Sampel tidak tersedia.');
                 const blob = await res.blob();
                 const file = new File([blob], name, { type: blob.type || 'image/png' });
                 handleSelectedFile(file);
@@ -641,10 +566,9 @@
                 showError('Gagal memuat sampel: ' + err.message);
             }
         }
-        document.getElementById('btnSampleReal').addEventListener('click', () => loadQuickSample('real', 'sampel_kamera_asli.png'));
-        document.getElementById('btnSampleFake').addEventListener('click', () => loadQuickSample('fake', 'sampel_sintetis_ai.png'));
+        document.getElementById('btnSampleReal').addEventListener('click', () => loadQuickSample('real', 'sampel_foto_asli.png'));
+        document.getElementById('btnSampleFake').addEventListener('click', () => loadQuickSample('fake', 'sampel_gambar_ai.png'));
 
-        // Execute Real Analysis
         btnAnalyze.addEventListener('click', executeAnalysis);
 
         async function executeAnalysis() {
@@ -652,7 +576,6 @@
             const myToken = ++requestToken;
             hideError();
 
-            // Always show original image cleanly while scanning
             if (originalPreviewUrl) {
                 previewImage.src = originalPreviewUrl;
                 layerOriginal.classList.add('active');
@@ -664,17 +587,16 @@
             setScanningUI(true);
 
             const stages = [
-                '[1/4] INFERENSI SMAUG-AI & MULTI-MODEL VISION...',
-                '[2/4] ANALISIS SPEKTRUM 2D-FFT & ELA...',
-                '[3/4] EKSTRAKSI PETA AKTIVASI GRAD-CAM...',
-                '[4/4] VERIFIKASI C2PA & METADATA EXIF...'
+                'MEMINDAI POLA VISUAL...',
+                'MEMBANDINGKAN MULTI-ALGORITMA...',
+                'MENYUSUN HASIL DETEKSI...'
             ];
             let sIdx = 0;
             scanHudText.textContent = stages[0];
             const stageTimer = setInterval(() => {
                 sIdx = (sIdx + 1) % stages.length;
                 scanHudText.textContent = stages[sIdx];
-            }, 320);
+            }, 450);
 
             const formData = new FormData();
             formData.append('image', currentValidFile);
@@ -699,7 +621,7 @@
                 if (myToken !== requestToken) return;
                 setScanningUI(false);
                 btnAnalyze.disabled = false;
-                btnAnalyzeLabel.textContent = 'Pindai Citra';
+                btnAnalyzeLabel.textContent = 'Pindai Gambar';
                 showError('Analisis gagal: ' + err.message);
             }
         }
@@ -719,26 +641,17 @@
             emptyResultState.classList.add('hidden');
             activeResultPanel.classList.remove('hidden');
 
-            // Update SHA-256 hash
-            if (data.file_sha256) {
-                metaFileHash.textContent = data.file_sha256.slice(0, 16) + '...';
-                metaFileHash.title = data.file_sha256;
-            }
-
-            // Enable real computed forensic visual layer tabs
             layerOriginal.disabled = false;
             layerGradcam.disabled = !(data.visuals && data.visuals.gradcam_overlay);
             layerEla.disabled = !(data.visuals && data.visuals.ela_map);
             layerFft.disabled = !(data.visuals && data.visuals.fft_spectrum);
             setActiveLayer('original');
 
-            // Header chip
             const algoLabel = data.algorithm_name || data.architecture || 'Model';
             const algoChip = document.getElementById('resultAlgoChip');
             algoChip.textContent = algoLabel.toUpperCase();
             algoChip.className = 'chip chip-accent';
 
-            // Verdict Banner — clear, consistent, strictly aligned with computed numbers
             const banner = document.getElementById('verdictBanner');
             const badge = document.getElementById('verdictBadge');
             const title = document.getElementById('verdictTitle');
@@ -748,36 +661,35 @@
 
             const isDisclosed = data.label === 'AI_DISCLOSED';
             const isFake = probFake >= threshold;
-            const winningPct = isFake ? probFake : probReal;
 
             banner.className = 'verdict-banner ' + (isDisclosed || isFake ? 'state-fake' : 'state-real');
             if (isDisclosed) {
-                badge.textContent = 'C2PA TERVERIFIKASI';
+                badge.textContent = 'TERDETEKSI AI · C2PA';
                 badge.className = 'chip chip-fake';
-                title.textContent = 'Penggunaan AI Tercatat (C2PA)';
-                desc.textContent = data.summary || 'Manifest digital terverifikasi mencatat penggunaan AI generatif.';
+                title.textContent = 'Gambar Buatan AI';
+                desc.textContent = 'Terdapat tanda tangan digital resmi yang menyatakan gambar ini dibuat menggunakan AI.';
                 scoreNum.textContent = fmtPct(probFake);
                 scoreNum.style.color = 'var(--fake)';
-                scoreCap.textContent = 'SKOR VISUAL AI';
+                scoreCap.textContent = 'SKOR AI';
             } else if (isFake) {
-                badge.textContent = 'TERDETEKSI SINTETIS AI';
+                badge.textContent = 'TERDETEKSI AI';
                 badge.className = 'chip chip-fake';
-                title.textContent = 'Citra Sintetis (Generative AI)';
-                desc.textContent = 'Skor AI (' + fmtPct(probFake) + ') melampaui ambang keputusan ' + Math.round(threshold * 100) + '% pada algoritma ' + algoLabel + '.';
+                title.textContent = 'Gambar Buatan AI';
+                desc.textContent = algoLabel + ' mendeteksi pola sintesis AI sebesar ' + fmtPct(probFake) + '.';
                 scoreNum.textContent = fmtPct(probFake);
                 scoreNum.style.color = 'var(--fake)';
-                scoreCap.textContent = 'PROBABILITAS AI';
+                scoreCap.textContent = 'SKOR AI';
             } else {
-                badge.textContent = 'TERDETEKSI NON-AI';
+                badge.textContent = 'FOTO ASLI';
                 badge.className = 'chip chip-real';
                 title.textContent = 'Foto Asli (Non-AI)';
-                desc.textContent = 'Skor keaslian (' + fmtPct(probReal) + ') berada di bawah ambang AI ' + Math.round(threshold * 100) + '% pada algoritma ' + algoLabel + '.';
+                desc.textContent = algoLabel + ' menilai gambar ini asli dengan keyakinan ' + fmtPct(probReal) + '.';
                 scoreNum.textContent = fmtPct(probReal);
                 scoreNum.style.color = 'var(--real)';
-                scoreCap.textContent = 'PROBABILITAS ASLI';
+                scoreCap.textContent = 'SKOR ASLI';
             }
 
-            // C2PA Provenance Banner when relevant
+            // C2PA Banner (only shown when verified AI disclosure exists)
             const c2paBanner = document.getElementById('c2paBanner');
             const c2paText = document.getElementById('c2paBannerText');
             if (isDisclosed && data.provenance) {
@@ -788,7 +700,7 @@
                 c2paBanner.classList.add('hidden');
             }
 
-            // Read-Only Proportional Split Bar (100% Real Visual Ratio!)
+            // Read-Only Proportional Split Bar
             document.getElementById('probRealVal').textContent = fmtPct(probReal);
             document.getElementById('probFakeVal').textContent = fmtPct(probFake);
             document.getElementById('inferTimeVal').textContent = (data.inference_ms || 0) + ' ms';
@@ -798,47 +710,15 @@
             document.getElementById('splitThresholdLine').style.left = (threshold * 100).toFixed(1) + '%';
             document.getElementById('splitThresholdLabel').textContent = 'Ambang ' + Math.round(threshold * 100) + '%';
 
-            // Forensic Signal Readout Tag
-            if (data.forensic_metrics) {
-                const m = data.forensic_metrics;
-                document.getElementById('signalReadoutTag').textContent =
-                    'ELA Δ ' + m.ela_mean + ' · Noise σ ' + m.noise_sigma + ' · FFT z ' + m.fft_peak_z;
-            }
-
-            // Concise Real Key Findings
-            const findingsList = document.getElementById('findingsList');
-            findingsList.innerHTML = '';
-            (data.key_findings || []).forEach(item => {
-                const el = document.createElement('div');
-                el.className = 'finding-item st-' + (item.status || 'info');
-
-                const top = document.createElement('div');
-                top.className = 'finding-top';
-                const t = document.createElement('span');
-                t.className = 'finding-title';
-                t.textContent = item.title;
-                const met = document.createElement('span');
-                met.className = 'finding-metric';
-                met.textContent = item.metric;
-                top.appendChild(t);
-                top.appendChild(met);
-
-                const det = document.createElement('div');
-                det.className = 'finding-detail';
-                det.textContent = item.detail;
-
-                el.appendChild(top);
-                el.appendChild(det);
-                findingsList.appendChild(el);
-            });
-
-            // Multi-Algorithm Comparison Table + Live Per-Card Score Pills (Instant Switch!)
+            // Comparison Table + Live Per-Card Score Pills + Plain-Language Consensus
             const tbody = document.getElementById('comparisonTableBody');
             tbody.innerHTML = '';
             const compMap = data.comparison || {};
-            const preferred = ['ensemble', 'smaug', 'siglip2', 'vit', 'detectra', 'convnext_tiny', 'resnet18', 'ela'];
+            const preferred = ['ensemble', 'smaug', 'detectra', 'vit', 'convnext_tiny', 'resnet18', 'ela'];
             const order = [...preferred, ...Object.keys(compMap).filter(k => !preferred.includes(k))];
             const rendered = new Set();
+            let votesAi = 0;
+            let votesReal = 0;
 
             order.forEach(algoId => {
                 const row = compMap[algoId];
@@ -847,8 +727,11 @@
                 rendered.add(algoId);
 
                 const rowFake = row.prob_fake >= threshold;
+                if (algoId !== 'ensemble') {
+                    if (rowFake) votesAi += 1;
+                    else votesReal += 1;
+                }
 
-                // Populate live score pill directly on the Algorithm Command Deck card!
                 const livePill = document.getElementById('algoLive-' + algoId);
                 if (livePill) {
                     livePill.className = 'algo-live-pill ' + (rowFake ? 'live-fake' : 'live-real');
@@ -863,7 +746,7 @@
 
                 const tr = document.createElement('tr');
                 tr.className = 'clickable-row' + (algoId === data.algorithm ? ' row-active' : '');
-                tr.title = 'Klik untuk langsung menampilkan hasil dari ' + row.name;
+                tr.title = 'Klik untuk melihat hasil dari ' + row.name;
 
                 const tdName = document.createElement('td');
                 const strong = document.createElement('strong');
@@ -889,59 +772,52 @@
                 tdFake.style.color = 'var(--fake)';
                 tdFake.textContent = fmtPct(row.prob_fake);
 
-                const tdMs = document.createElement('td');
-                tdMs.className = 'mono';
-                tdMs.style.color = 'var(--text-secondary)';
-                tdMs.textContent = row.latency_ms + ' ms';
-
                 const tdVerdict = document.createElement('td');
                 const vChip = document.createElement('span');
                 vChip.className = 'chip ' + (rowFake ? 'chip-fake' : 'chip-real');
-                vChip.textContent = rowFake ? 'AI' : 'NON-AI';
+                vChip.textContent = rowFake ? 'AI' : 'ASLI';
                 tdVerdict.appendChild(vChip);
 
-                tr.append(tdName, tdReal, tdFake, tdMs, tdVerdict);
+                tr.append(tdName, tdReal, tdFake, tdVerdict);
                 tr.addEventListener('click', () => {
                     if (algoId === activeAlgorithm) return;
                     switchDisplayedAlgorithm(algoId);
                 });
                 tbody.appendChild(tr);
             });
-        }
 
-        // Copy & Export JSON
-        document.getElementById('btnCopyReport').addEventListener('click', () => {
-            if (!lastResponse) return;
-            const r = lastResponse;
-            const lines = [
-                '=== LAPORAN FORENSIK DEEPGUARD AI ===',
-                'Waktu        : ' + new Date().toLocaleString('id-ID'),
-                'Berkas       : ' + metaFileName.textContent + ' (' + metaFileDim.textContent + ')',
-                'SHA-256      : ' + (r.file_sha256 || '-'),
-                'Algoritma    : ' + (r.algorithm_name || r.architecture),
-                'Keputusan    : ' + (r.binary_verdict || r.label),
-                'Prob. Asli   : ' + fmtPct(r.prob_real),
-                'Prob. AI     : ' + fmtPct(r.prob_fake),
-                'Latensi      : ' + r.inference_ms + ' ms',
-                'Bukti Utama  :'
-            ];
-            (r.key_findings || []).forEach(f => lines.push(' - [' + f.category + '] ' + f.title + ': ' + f.detail));
-            navigator.clipboard.writeText(lines.join('\n')).then(() => {
-                const lbl = document.getElementById('copyReportLabel');
-                lbl.textContent = 'Laporan Tersalin';
-                setTimeout(() => { lbl.textContent = 'Salin Ringkasan Forensik'; }, 1800);
-            });
-        });
+            // Concise, human-friendly consensus summary (1 line, zero jargon)
+            const consensusStrip = document.getElementById('consensusStrip');
+            const consensusText = document.getElementById('consensusText');
+            const totalPeers = votesAi + votesReal;
+            if (consensusStrip && consensusText) {
+                if (totalPeers > 0) {
+                    consensusStrip.classList.remove('hidden');
+                    if (votesAi === totalPeers) {
+                        consensusStrip.className = 'alert alert-error';
+                        consensusText.textContent = 'Seluruh mesin (' + votesAi + ' dari ' + totalPeers + ') sepakat gambar ini terdeteksi AI.';
+                    } else if (votesReal === totalPeers) {
+                        consensusStrip.className = 'alert alert-success';
+                        consensusText.textContent = 'Seluruh mesin (' + votesReal + ' dari ' + totalPeers + ') sepakat gambar ini Foto Asli.';
+                    } else {
+                        consensusStrip.className = 'alert alert-info';
+                        consensusText.textContent = 'Ringkasan mesin: ' + votesAi + ' mendeteksi AI, ' + votesReal + ' menilai Foto Asli. Gunakan Ensemble SOTA untuk hasil paling akurat.';
+                    }
+                } else {
+                    consensusStrip.classList.add('hidden');
+                }
+            }
+        }
 
         document.getElementById('btnDownloadJson').addEventListener('click', () => {
             if (!lastResponse) return;
             const exportObj = { ...lastResponse };
-            delete exportObj.visuals; // keep exported report compact
+            delete exportObj.visuals;
             const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'deepguard_report_' + (lastResponse.file_sha256 || 'scan').slice(0, 8) + '.json';
+            a.download = 'deepguard_result.json';
             a.click();
             URL.revokeObjectURL(url);
         });

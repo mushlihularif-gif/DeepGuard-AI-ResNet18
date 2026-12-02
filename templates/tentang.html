@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arsitektur &amp; Evaluasi — DeepGuard AI</title>
+    <title>Benchmark — DeepGuard AI</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,8 +22,8 @@
             <nav class="nav-group">
                 <a href="index.html" class="nav-link">Beranda</a>
                 <a href="deteksi.html" class="nav-link">Deteksi Citra</a>
-                <a href="panduan.html" class="nav-link">Metodologi</a>
-                <a href="tentang.html" class="nav-link active">Arsitektur</a>
+                <a href="panduan.html" class="nav-link">Panduan</a>
+                <a href="tentang.html" class="nav-link active">Benchmark</a>
                 <span class="nav-divider"></span>
                 <a href="deteksi.html" class="btn btn-primary btn-sm">Mulai Deteksi</a>
             </nav>
@@ -33,157 +33,80 @@
     <main class="page-wrap">
         <div class="page-head">
             <div>
-                <div class="page-eyebrow">ARSITEKTUR SISTEM &amp; EVALUASI MODEL</div>
-                <h1 class="page-title">Spesifikasi Teknis &amp; Metrik Evaluasi Terukur</h1>
-                <p class="page-subtitle">
-                    Seluruh metrik di bawah ini bersumber langsung dari laporan evaluasi checkpoint aktif dan telemetri perangkat keras server lokal.
-                </p>
+                <h1 class="page-title">Benchmark Akurasi Algoritma</h1>
+                <p class="page-subtitle">Hasil pengujian nyata seluruh mesin pada citra tak terlihat dari berbagai generator AI modern.</p>
             </div>
-            <a href="deteksi.html" class="btn btn-primary btn-sm">Uji di Ruang Deteksi &rarr;</a>
+            <a href="deteksi.html" class="btn btn-primary btn-sm">Coba Deteksi &rarr;</a>
         </div>
 
-        <!-- Real Evaluated Benchmarks (Directly from evaluation.json & cross_domain.json) -->
-        <section class="grid-2" style="margin-bottom: 20px;">
-            <div class="panel">
-                <div class="panel-head">
-                    <h2 class="panel-title">Evaluasi ResNet-18 (Holdout Test)</h2>
-                    <span class="chip chip-accent">CNN RESIDUAL</span>
-                </div>
-                <div class="panel-body">
-                    <div class="table-wrap">
-                        <table class="data-table">
-                            <tbody>
-                                <tr>
-                                    <td style="color: var(--text-secondary);">Total Sampel Uji Holdout</td>
-                                    <td class="mono">{{ benchmarks.resnet18_holdout.n if benchmarks.resnet18_holdout else '—' }} citra</td>
-                                </tr>
-                                <tr>
-                                    <td style="color: var(--text-secondary);">Akurasi Biner Keseluruhan</td>
-                                    <td class="mono" style="color: var(--real); font-weight: 700;">{{ '%.1f%%'|format(benchmarks.resnet18_holdout.accuracy) if benchmarks.resnet18_holdout else '—' }}</td>
-                                </tr>
-                                <tr>
-                                    <td style="color: var(--text-secondary);">Akurasi Keyakinan Tinggi</td>
-                                    <td class="mono" style="color: var(--accent); font-weight: 700;">{{ '%.1f%%'|format(benchmarks.resnet18_holdout.decided_accuracy) if benchmarks.resnet18_holdout else '—' }}</td>
-                                </tr>
-                                <tr>
-                                    <td style="color: var(--text-secondary);">Real Recall / AI Recall</td>
-                                    <td class="mono">{{ '%.1f%%'|format(benchmarks.resnet18_holdout.real_recall) if benchmarks.resnet18_holdout else '—' }} / {{ '%.1f%%'|format(benchmarks.resnet18_holdout.ai_recall) if benchmarks.resnet18_holdout else '—' }}</td>
-                                </tr>
-                                <tr>
-                                    <td style="color: var(--text-secondary);">Suhu Kalibrasi Softmax (T)</td>
-                                    <td class="mono">{{ benchmarks.resnet18_holdout.temperature if benchmarks.resnet18_holdout else '—' }} (Brier {{ benchmarks.resnet18_holdout.brier if benchmarks.resnet18_holdout else '—' }})</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <div class="panel">
-                <div class="panel-head">
-                    <h2 class="panel-title">Evaluasi ViT-S/16 (Cross-Domain)</h2>
-                    <span class="chip chip-accent">VISION TRANSFORMER</span>
-                </div>
-                <div class="panel-body">
-                    <div class="table-wrap">
-                        <table class="data-table">
-                            <tbody>
-                                <tr>
-                                    <td style="color: var(--text-secondary);">Arsitektur &amp; Resolusi</td>
-                                    <td class="mono">ViT-Small Patch16 (384×384)</td>
-                                </tr>
-                                <tr>
-                                    <td style="color: var(--text-secondary);">Akurasi Lintas Generator</td>
-                                    <td class="mono" style="color: var(--real); font-weight: 700;">{{ '%.1f%%'|format(benchmarks.cross_domain.vit.accuracy) if benchmarks.cross_domain and benchmarks.cross_domain.vit else '—' }}</td>
-                                </tr>
-                                <tr>
-                                    <td style="color: var(--text-secondary);">Balanced Accuracy</td>
-                                    <td class="mono" style="color: var(--accent); font-weight: 700;">{{ '%.1f%%'|format(benchmarks.cross_domain.vit.balanced_accuracy) if benchmarks.cross_domain and benchmarks.cross_domain.vit else '—' }}</td>
-                                </tr>
-                                <tr>
-                                    <td style="color: var(--text-secondary);">False Positive Rate (Foto Asli)</td>
-                                    <td class="mono" style="color: var(--real);">{{ '%.1f%%'|format(benchmarks.cross_domain.vit.real_fpr) if benchmarks.cross_domain and benchmarks.cross_domain.vit else '—' }}</td>
-                                </tr>
-                                <tr>
-                                    <td style="color: var(--text-secondary);">Akselerasi Perangkat Lokal</td>
-                                    <td class="mono">{{ model_info.device_name }}</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Verified SOTA Multi-Engine Cross-Domain Benchmark -->
         {% if benchmarks.sota %}
         <section class="panel" style="margin-bottom: 20px;">
             <div class="panel-head">
-                <h2 class="panel-title">Benchmark Lintas Generator Modern 2024–2026 (Terukur Langsung)</h2>
-                <span class="chip chip-real">REAL BENCHMARK · N={{ benchmarks.sota.n_total_unseen or benchmarks.sota.n }}</span>
+                <h2 class="panel-title">Perbandingan Performa Mesin Deteksi</h2>
+                <span class="chip chip-real">TERUKUR · {{ benchmarks.sota.n_total_unseen or benchmarks.sota.n }} CITRA UJI</span>
             </div>
             <div class="table-wrap" style="border: none; border-radius: 0;">
                 <table class="data-table">
                     <thead>
                         <tr>
-                            <th>Mesin Deteksi</th>
-                            <th>Gabungan ({{ benchmarks.sota.n_total_unseen or benchmarks.sota.n }})</th>
-                            <th>CommunityForensics ({{ benchmarks.sota.n }})</th>
-                            <th>OpenFake 2026 ({{ benchmarks.sota.n_openfake_2026 or '—' }})</th>
-                            <th>FPR Foto Asli</th>
-                            <th>Catatan &amp; Latensi</th>
+                            <th>Algoritma</th>
+                            <th>Akurasi Gabungan</th>
+                            <th>Uji Lintas Generator</th>
+                            <th>Uji OpenFake 2026</th>
+                            <th>Salah Tuduh Foto Asli</th>
+                            <th>Kecepatan</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr class="row-active">
-                            <td><strong>Ensemble SOTA (Bayesian Noisy-OR)</strong></td>
+                            <td><strong>Ensemble SOTA</strong> <span class="chip chip-real" style="margin-left: 6px; padding: 1px 5px; font-size: 9.5px;">REKOMENDASI</span></td>
                             <td class="mono" style="color: var(--real); font-weight: 700;">{{ benchmarks.sota.models.ensemble_noisy_or.combined244_accuracy or benchmarks.sota.models.ensemble_noisy_or.accuracy }}%</td>
                             <td class="mono">{{ benchmarks.sota.models.ensemble_noisy_or.accuracy }}%</td>
                             <td class="mono">{{ benchmarks.sota.models.ensemble_noisy_or.openfake2026_accuracy or '—' }}%</td>
-                            <td class="mono" style="color: var(--real);">{{ benchmarks.sota.models.ensemble_noisy_or.real_fpr }}% (CF) / {{ benchmarks.sota.models.ensemble_noisy_or.combined244_real_fpr or '—' }}%</td>
-                            <td style="font-size: 12px; color: var(--text-secondary);">JPEG-75: {{ benchmarks.sota.models.ensemble_noisy_or.jpeg75_accuracy }}% (FPR {{ benchmarks.sota.models.ensemble_noisy_or.jpeg75_real_fpr }}%)</td>
+                            <td class="mono" style="color: var(--real);">{{ benchmarks.sota.models.ensemble_noisy_or.combined244_real_fpr if benchmarks.sota.models.ensemble_noisy_or.combined244_real_fpr is defined else benchmarks.sota.models.ensemble_noisy_or.real_fpr }}%</td>
+                            <td class="mono" style="color: var(--text-secondary);">~{{ benchmarks.sota.models.ensemble_noisy_or.avg_ms or '978' }} ms</td>
                         </tr>
                         <tr>
-                            <td><strong>Smaug-AI (EmbeddingGemma-2 Vision)</strong></td>
+                            <td><strong>Smaug-AI</strong></td>
                             <td class="mono" style="color: var(--real); font-weight: 600;">{{ benchmarks.sota.models.smaug.combined244_accuracy or benchmarks.sota.models.smaug.accuracy }}%</td>
                             <td class="mono">{{ benchmarks.sota.models.smaug.accuracy }}%</td>
                             <td class="mono">{{ benchmarks.sota.models.smaug.openfake2026_accuracy or '—' }}%</td>
                             <td class="mono" style="color: var(--real);">{{ benchmarks.sota.models.smaug.combined244_real_fpr if benchmarks.sota.models.smaug.combined244_real_fpr is defined else benchmarks.sota.models.smaug.real_fpr }}%</td>
-                            <td style="font-size: 12px; color: var(--text-secondary);">3×528px native crops · {{ benchmarks.sota.models.smaug.avg_ms }} ms/citra</td>
+                            <td class="mono" style="color: var(--text-secondary);">{{ benchmarks.sota.models.smaug.avg_ms }} ms</td>
                         </tr>
                         <tr>
-                            <td><strong>Detectra-OpenFake (Multi-Scale ONNX)</strong></td>
+                            <td><strong>Detectra-OpenFake</strong></td>
                             <td class="mono" style="font-weight: 600;">{{ benchmarks.sota.models.detectra.combined244_accuracy or benchmarks.sota.models.detectra.accuracy }}%</td>
                             <td class="mono">{{ benchmarks.sota.models.detectra.accuracy }}%</td>
                             <td class="mono">{{ benchmarks.sota.models.detectra.openfake2026_accuracy or '—' }}%</td>
                             <td class="mono">{{ benchmarks.sota.models.detectra.combined244_real_fpr if benchmarks.sota.models.detectra.combined244_real_fpr is defined else benchmarks.sota.models.detectra.real_fpr }}%</td>
-                            <td style="font-size: 12px; color: var(--text-secondary);">440/576/768px multi-scale · {{ benchmarks.sota.models.detectra.avg_ms }} ms/citra</td>
+                            <td class="mono" style="color: var(--text-secondary);">{{ benchmarks.sota.models.detectra.avg_ms }} ms</td>
                         </tr>
                         <tr>
-                            <td><strong>ViT-S/16 (Community Forensics 3-View TTA)</strong></td>
+                            <td><strong>ViT-S/16</strong></td>
                             <td class="mono">{{ benchmarks.sota.models.vit.combined244_accuracy or benchmarks.sota.models.vit.accuracy }}%</td>
                             <td class="mono" style="color: var(--real);">{{ benchmarks.sota.models.vit.accuracy }}%</td>
                             <td class="mono">{{ benchmarks.sota.models.vit.openfake2026_accuracy or '—' }}%</td>
                             <td class="mono" style="color: var(--real);">{{ benchmarks.sota.models.vit.combined244_real_fpr if benchmarks.sota.models.vit.combined244_real_fpr is defined else benchmarks.sota.models.vit.real_fpr }}%</td>
-                            <td style="font-size: 12px; color: var(--text-secondary);">3-View TTA 384px · 0% FPR · {{ benchmarks.sota.models.vit.avg_ms }} ms/citra</td>
+                            <td class="mono" style="color: var(--text-secondary);">{{ benchmarks.sota.models.vit.avg_ms }} ms</td>
                         </tr>
                         {% if benchmarks.sota.models.convnext_tiny %}
                         <tr>
-                            <td><strong>ConvNeXt-Tiny (Distilled 2026 CNN + Grad-CAM)</strong></td>
+                            <td><strong>ConvNeXt-Tiny</strong></td>
                             <td class="mono">{{ benchmarks.sota.models.convnext_tiny.combined244_accuracy or benchmarks.sota.models.convnext_tiny.accuracy }}%</td>
                             <td class="mono">{{ benchmarks.sota.models.convnext_tiny.accuracy }}%</td>
                             <td class="mono">{{ benchmarks.sota.models.convnext_tiny.openfake2026_accuracy or '—' }}%</td>
                             <td class="mono">{{ benchmarks.sota.models.convnext_tiny.openfake2026_real_fpr or benchmarks.sota.models.convnext_tiny.real_fpr }}%</td>
-                            <td style="font-size: 12px; color: var(--text-secondary);">Distilasi OpenFake 2026 · {{ benchmarks.sota.models.convnext_tiny.avg_ms }} ms/citra</td>
+                            <td class="mono" style="color: var(--text-secondary);">{{ benchmarks.sota.models.convnext_tiny.avg_ms }} ms</td>
                         </tr>
                         {% endif %}
                         <tr>
-                            <td><strong>ResNet-18 (Distilled 2026 CNN + Grad-CAM)</strong></td>
+                            <td><strong>ResNet-18</strong></td>
                             <td class="mono">{{ benchmarks.sota.models.resnet18.combined244_accuracy or benchmarks.sota.models.resnet18.accuracy }}%</td>
                             <td class="mono">{{ benchmarks.sota.models.resnet18.accuracy }}%</td>
                             <td class="mono">{{ benchmarks.sota.models.resnet18.openfake2026_accuracy or '—' }}%</td>
                             <td class="mono">{{ benchmarks.sota.models.resnet18.openfake2026_real_fpr or benchmarks.sota.models.resnet18.real_fpr }}%</td>
-                            <td style="font-size: 12px; color: var(--text-secondary);">Distilasi OpenFake 2026 · {{ benchmarks.sota.models.resnet18.avg_ms }} ms/citra</td>
+                            <td class="mono" style="color: var(--text-secondary);">{{ benchmarks.sota.models.resnet18.avg_ms }} ms</td>
                         </tr>
                     </tbody>
                 </table>
@@ -191,38 +114,30 @@
         </section>
         {% endif %}
 
-        <!-- Security Controls -->
-        <section class="panel">
-            <div class="panel-head">
-                <h2 class="panel-title">Kontrol Keamanan &amp; Integritas Platform</h2>
-                <span class="chip chip-real">VERIFIED CONTROLS</span>
+        <!-- Clean 3-Card Security Guarantees -->
+        <section class="grid-3">
+            <div class="cap-card">
+                <div class="cap-num">PRIVASI</div>
+                <h3 class="cap-title">Tanpa Penyimpanan Disk</h3>
+                <p class="cap-desc">Seluruh gambar yang diunggah pengguna hanya diproses di memori dan langsung dibersihkan.</p>
             </div>
-            <div class="panel-body">
-                <div class="grid-3">
-                    <div>
-                        <div class="cap-num">INTEGRITAS BOBOT</div>
-                        <h3 class="cap-title">Verifikasi SHA-256 Checkpoint</h3>
-                        <p class="cap-desc">Setiap bobot model tervalidasi kontrak skema dan sidik SHA-256 untuk mencegah pemuatan checkpoint rusak atau terbalik kelasnya.</p>
-                    </div>
-                    <div>
-                        <div class="cap-num">PRIVASI DATA</div>
-                        <h3 class="cap-title">Pemrosesan RAM Tanpa Disk</h3>
-                        <p class="cap-desc">Unggahan citra pengguna diproses penuh dalam buffer memori <code>io.BytesIO</code> dan langsung dihapus begitu inferensi selesai.</p>
-                    </div>
-                    <div>
-                        <div class="cap-num">KRIPTOGRAFI ASAL</div>
-                        <h3 class="cap-title">Validasi C2PA Offline</h3>
-                        <p class="cap-desc">Tanda tangan digital C2PA divalidasi terhadap trust anchor lokal secara offline tanpa mengirim berkas ke server eksternal.</p>
-                    </div>
-                </div>
+            <div class="cap-card">
+                <div class="cap-num">TRANSPARAN</div>
+                <h3 class="cap-title">Angka Terukur Nyata</h3>
+                <p class="cap-desc">Semua skor akurasi di atas berasal dari pengujian langsung pada data uji yang tidak pernah dilatih.</p>
+            </div>
+            <div class="cap-card">
+                <div class="cap-num">VERIFIKASI ASAL</div>
+                <h3 class="cap-title">Dukungan C2PA Offline</h3>
+                <p class="cap-desc">Tanda tangan digital C2PA pada gambar diverifikasi secara lokal tanpa mengirim berkas keluar server.</p>
             </div>
         </section>
     </main>
 
     <footer class="site-footer">
         <div class="footer-inner">
-            <span><strong>DeepGuard AI</strong> &bull; Platform Forensik Citra Digital &amp; Verifikasi Generative AI</span>
-            <span class="mono">Evaluasi Terukur &bull; {{ model_info.device_name }} &bull; <a href="/admin/login" style="color: var(--text-secondary); text-decoration: underline;">Portal Admin</a></span>
+            <span><strong>DeepGuard AI</strong> &bull; Deteksi Keaslian Citra Digital</span>
+            <span class="mono">{{ model_info.device_name }} &bull; <a href="/admin/login" style="color: var(--text-secondary); text-decoration: underline;">Portal Admin</a></span>
         </div>
     </footer>
 

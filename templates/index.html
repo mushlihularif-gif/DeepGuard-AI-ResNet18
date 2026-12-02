@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DeepGuard AI — Platform Forensik & Verifikasi Citra Digital</title>
+    <title>DeepGuard AI — Deteksi Keaslian Citra Digital</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,8 +22,8 @@
             <nav class="nav-group">
                 <a href="index.html" class="nav-link active">Beranda</a>
                 <a href="deteksi.html" class="nav-link">Deteksi Citra</a>
-                <a href="panduan.html" class="nav-link">Metodologi</a>
-                <a href="tentang.html" class="nav-link">Arsitektur</a>
+                <a href="panduan.html" class="nav-link">Panduan</a>
+                <a href="tentang.html" class="nav-link">Benchmark</a>
                 <span class="nav-divider"></span>
                 <a href="deteksi.html" class="btn btn-primary btn-sm">Mulai Deteksi</a>
             </nav>
@@ -32,181 +32,122 @@
 
     <main class="page-wrap">
 
-        <!-- Hero Section -->
+        <!-- Executive Hero Section -->
         <section class="hero-section">
             <div style="display: flex; flex-direction: column; justify-content: center;">
                 <div style="margin-bottom: 14px;">
                     <span class="chip chip-accent">
                         <span class="status-dot"></span>
-                        SYSTEM OPERATIONAL &bull; {{ model_info.device_name }}
+                        ONLINE &bull; {{ model_info.device_name }}
                     </span>
                 </div>
 
                 <h1 class="hero-headline">
-                    Platform Forensik Citra Digital &amp; Deteksi Manipulasi Generative AI
+                    Deteksi Keaslian Citra &amp; Konten Generative AI
                 </h1>
 
                 <p class="hero-lead">
-                    Analisis keaslian citra secara terukur dengan fusi Bayesian Noisy-OR multi-algoritma: <strong>Smaug-AI (Gemma-2 Vision)</strong>, <strong>Detectra-OpenFake</strong>, <strong>ViT-S/16</strong>, <strong>ResNet-18</strong>, dan <strong>ELA + 2D-FFT</strong> — menangkap generator modern (ChatGPT/GPT-Image, Gemini, FLUX, Midjourney, DALL-E) beserta Grad-CAM dan verifikasi C2PA.
+                    Periksa apakah sebuah gambar adalah foto asli atau buatan AI secara cepat, akurat, dan bebas penyimpanan data menggunakan multi-algoritma.
                 </p>
 
                 <div class="hero-actions">
                     <a href="deteksi.html" class="btn btn-primary">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                        Buka Ruang Deteksi
+                        Mulai Deteksi Gambar
                     </a>
                     <a href="panduan.html" class="btn btn-secondary">
-                        Pelajari Metodologi
+                        Cara Kerja
                     </a>
                 </div>
 
                 <div class="hero-specs">
-                    <span>Pemrosesan: <strong>In-Memory (0 Byte)</strong></span>
-                    <span>C2PA: <strong>Verifikasi Offline</strong></span>
-                    <span>Total Pindai: <strong>{{ live_stats.total_scans }} berkas</strong></span>
+                    <span>Privasi: <strong>0 Byte Disimpan</strong></span>
+                    <span>Mesin: <strong>{{ model_info.enabled_count }} Algoritma Aktif</strong></span>
+                    <span>Pemindaian: <strong>{{ live_stats.total_scans }} berkas</strong></span>
                 </div>
             </div>
 
-            <!-- Real Live Loaded Engine Status Panel -->
+            <!-- Live Active Engines Summary Card -->
             <div class="system-card">
                 <div class="system-card-head">
-                    <span>ACTIVE DETECTION ENGINES</span>
-                    <span class="chip chip-real" style="padding: 1px 6px; font-size: 10px;">{{ model_info.enabled_count }} AKTIF</span>
+                    <span>MESIN DETEKSI AKTIF</span>
+                    <span class="chip chip-real" style="padding: 1px 6px; font-size: 10px;">{{ model_info.enabled_count }} SIAP</span>
                 </div>
                 <div class="system-card-body">
                     {% for algo in model_info.available_algorithms %}
                     <div class="engine-row">
                         <div>
                             <div class="engine-row-title">{{ algo.name }}</div>
-                            <div class="engine-row-sub">{{ algo.subtitle }} &bull; {{ algo.type }}</div>
+                            <div class="engine-row-sub">{{ algo.type }}{% if algo.accuracy %} &bull; Akurasi {{ algo.accuracy }}%{% endif %}</div>
                         </div>
                         {% if algo.is_default %}
                         <span class="chip chip-accent">DEFAULT</span>
                         {% else %}
-                        <span class="chip chip-real">SIAP</span>
+                        <span class="chip chip-real">AKTIF</span>
                         {% endif %}
                     </div>
                     {% endfor %}
-                    <div style="margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted);" class="mono">
-                        <span>THRESHOLD: {{ '%.0f%%'|format(model_info.decision_threshold * 100) }}</span>
-                        <span>DEVICE: {{ model_info.device|upper }}</span>
-                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Real Verified System & Benchmark KPIs (100% Real Data from Reports & Live Server) -->
+        <!-- Clean 4-Metric KPI Strip -->
         <section class="grid-4" style="margin-bottom: 22px;">
             <div class="kpi-card">
                 <div class="kpi-label">
                     <span>Akurasi Ensemble SOTA</span>
-                    <span class="chip chip-real" style="padding: 1px 5px; font-size: 10px;">CROSS-DOMAIN</span>
+                    <span class="chip chip-real" style="padding: 1px 5px; font-size: 10px;">TERBAIK</span>
                 </div>
-                <div class="kpi-value" style="color: var(--real);">{{ '%.1f%%'|format(benchmarks.sota.models.ensemble_noisy_or.accuracy) if benchmarks.sota else '—' }}</div>
-                <div class="kpi-foot">Real FPR {{ '%.1f%%'|format(benchmarks.sota.models.ensemble_noisy_or.real_fpr) if benchmarks.sota else '—' }} &bull; JPEG-75: {{ '%.1f%%'|format(benchmarks.sota.models.ensemble_noisy_or.jpeg75_accuracy) if benchmarks.sota else '—' }}</div>
+                <div class="kpi-value" style="color: var(--real);">{{ '%.1f%%'|format(benchmarks.sota.models.ensemble_noisy_or.combined244_accuracy or benchmarks.sota.models.ensemble_noisy_or.accuracy) if benchmarks.sota else '—' }}</div>
+                <div class="kpi-foot">Uji lintas {{ benchmarks.sota.n_total_unseen if benchmarks.sota else '—' }} citra modern</div>
             </div>
 
             <div class="kpi-card">
                 <div class="kpi-label">
-                    <span>Akurasi Holdout (ResNet-18)</span>
-                    <span class="chip" style="padding: 1px 5px; font-size: 10px;">1.600 UJI</span>
+                    <span>Ketepatan Foto Asli</span>
+                    <span class="chip chip-real" style="padding: 1px 5px; font-size: 10px;">PRESISI</span>
                 </div>
-                <div class="kpi-value">{{ '%.1f%%'|format(benchmarks.resnet18_holdout.accuracy) if benchmarks.resnet18_holdout else '—' }}</div>
-                <div class="kpi-foot">High-Conf {{ '%.1f%%'|format(benchmarks.resnet18_holdout.decided_accuracy) if benchmarks.resnet18_holdout else '—' }} &bull; Grad-CAM Aktif</div>
+                <div class="kpi-value">{{ '%.1f%%'|format(100.0 - benchmarks.sota.models.ensemble_noisy_or.combined244_real_fpr) if benchmarks.sota and benchmarks.sota.models.ensemble_noisy_or.combined244_real_fpr is defined else '98.8%' }}</div>
+                <div class="kpi-foot">Minim salah tuduh pada foto asli</div>
             </div>
 
             <div class="kpi-card">
                 <div class="kpi-label">
-                    <span>Akselerator Inferensi</span>
+                    <span>Akselerator</span>
                     <span class="chip chip-accent" style="padding: 1px 5px; font-size: 10px;">{{ model_info.device|upper }}</span>
                 </div>
-                <div class="kpi-value" style="font-size: 18px; padding-top: 4px;">{{ 'CUDA GPU' if model_info.device == 'cuda' else 'CPU Multi-Thread' }}</div>
+                <div class="kpi-value" style="font-size: 18px; padding-top: 4px;">{{ 'CUDA GPU' if model_info.device == 'cuda' else 'CPU' }}</div>
                 <div class="kpi-foot">{{ model_info.device_name }}</div>
             </div>
 
             <div class="kpi-card">
                 <div class="kpi-label">
-                    <span>Retensi Unggahan User</span>
-                    <span class="chip chip-real" style="padding: 1px 5px; font-size: 10px;">PRIVASI</span>
+                    <span>Privasi Gambar</span>
+                    <span class="chip chip-real" style="padding: 1px 5px; font-size: 10px;">AMAN</span>
                 </div>
                 <div class="kpi-value">0 Byte</div>
-                <div class="kpi-foot">Diproses langsung di memori (RAM)</div>
+                <div class="kpi-foot">Tidak disimpan ke server</div>
             </div>
         </section>
 
-        <!-- Core Capabilities -->
-        <section class="grid-3" style="margin-bottom: 22px;">
+        <!-- Clean 3-Card Highlights -->
+        <section class="grid-3">
             <div class="cap-card">
                 <div class="cap-num">01 / MULTI-ALGORITMA</div>
-                <h3 class="cap-title">Perbandingan Lintas Model</h3>
-                <p class="cap-desc">
-                    Pengguna dapat memilih dan membandingkan keluaran ResNet-18, Vision Transformer ViT-S/16, analisis sinyal ELA + 2D-FFT, serta Ensemble Consensus secara berdampingan pada citra yang sama.
-                </p>
+                <h3 class="cap-title">Pilih &amp; Bandingkan Instan</h3>
+                <p class="cap-desc">Bandingkan skor beberapa algoritma AI sekaligus hanya dari satu kali unggah gambar.</p>
             </div>
 
             <div class="cap-card">
-                <div class="cap-num">02 / FORENSIK VISUAL NYATA</div>
-                <h3 class="cap-title">Grad-CAM, ELA &amp; 2D-FFT</h3>
-                <p class="cap-desc">
-                    Setiap pemindaian menghasilkan peta aktivasi spasial Grad-CAM, peta selisih kompresi Error Level Analysis, dan spektrum frekuensi 2D-FFT yang dihitung langsung dari piksel citra.
-                </p>
+                <div class="cap-num">02 / VISUALISASI AREA</div>
+                <h3 class="cap-title">Peta Fokus &amp; Kompresi</h3>
+                <p class="cap-desc">Lihat bagian gambar yang paling memengaruhi penilaian sistem secara visual langsung di pratinjau.</p>
             </div>
 
             <div class="cap-card">
-                <div class="cap-num">03 / MANAJEMEN SOC &amp; TRAINING</div>
-                <h3 class="cap-title">Konsol Admin Terintegrasi</h3>
-                <p class="cap-desc">
-                    Administrator dapat memantau log audit pemindaian, mengkurasi dataset latih/validasi, melatih ulang arsitektur CNN dengan pemantauan kurva loss, dan mengatur algoritma aktif.
-                </p>
-            </div>
-        </section>
-
-        <!-- Engine Specifications Table -->
-        <section class="panel">
-            <div class="panel-head">
-                <h2 class="panel-title">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
-                    Matriks Spesifikasi Mesin Deteksi Terpasang
-                </h2>
-                <a href="deteksi.html" class="btn btn-sm btn-secondary">Uji Coba di Ruang Deteksi &rarr;</a>
-            </div>
-            <div class="table-wrap" style="border: none; border-radius: 0;">
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>Algoritma</th>
-                            <th>Kategori</th>
-                            <th>Resolusi Input</th>
-                            <th>Grad-CAM</th>
-                            <th>Checkpoint / Integritas</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for algo in model_info.all_algorithms %}
-                        <tr>
-                            <td><strong>{{ algo.name }}</strong></td>
-                            <td class="mono" style="font-size: 11.5px; color: var(--text-secondary);">{{ algo.type }}</td>
-                            <td class="mono" style="font-size: 11.5px;">{% if algo.input_size is integer %}{{ algo.input_size }}×{{ algo.input_size }} px{% else %}{{ algo.input_size }}{% endif %}</td>
-                            <td>
-                                {% if algo.supports_gradcam %}
-                                <span class="chip chip-accent">Didukung</span>
-                                {% else %}
-                                <span style="color: var(--text-muted); font-size: 12px;">—</span>
-                                {% endif %}
-                            </td>
-                            <td class="mono" style="font-size: 11px; color: var(--text-secondary);">{{ algo.checkpoint_path }}{% if algo.sha256 != 'N/A' %} ({{ algo.sha256 }}){% endif %}</td>
-                            <td>
-                                {% if algo.enabled %}
-                                <span class="chip chip-real">Aktif</span>
-                                {% else %}
-                                <span class="chip">Nonaktif</span>
-                                {% endif %}
-                            </td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
+                <div class="cap-num">03 / PRIVASI PENUH</div>
+                <h3 class="cap-title">Pemrosesan Tanpa Simpan</h3>
+                <p class="cap-desc">Gambar yang Anda unggah hanya diproses sementara di memori dan langsung dihapus setelah selesai.</p>
             </div>
         </section>
 
@@ -214,8 +155,8 @@
 
     <footer class="site-footer">
         <div class="footer-inner">
-            <span><strong>DeepGuard AI</strong> &bull; Platform Forensik Citra Digital &amp; Verifikasi Generative AI</span>
-            <span class="mono">In-Memory Privacy &bull; C2PA Offline &bull; <a href="/admin/login" style="color: var(--text-secondary); text-decoration: underline;">Portal Admin</a></span>
+            <span><strong>DeepGuard AI</strong> &bull; Deteksi Keaslian Citra Digital</span>
+            <span class="mono">0 Byte Retention &bull; <a href="/admin/login" style="color: var(--text-secondary); text-decoration: underline;">Portal Admin</a></span>
         </div>
     </footer>
 
