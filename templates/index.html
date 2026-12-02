@@ -32,9 +32,9 @@
 
     <main class="page-wrap">
 
-        <!-- Executive Hero Section -->
-        <section class="hero-section">
-            <div style="display: flex; flex-direction: column; justify-content: center;">
+        <!-- Executive Hero Section (Balanced, Compact, Zero Clutter) -->
+        <section class="hero-section hero-single">
+            <div class="hero-single-inner">
                 <div style="margin-bottom: 14px;">
                     <span class="chip chip-accent">
                         <span class="status-dot"></span>
@@ -47,7 +47,7 @@
                 </h1>
 
                 <p class="hero-lead">
-                    Periksa apakah sebuah gambar adalah foto asli atau buatan AI secara cepat, akurat, dan bebas penyimpanan data menggunakan multi-algoritma.
+                    Periksa apakah sebuah gambar adalah foto asli atau buatan AI secara cepat, akurat, dan tanpa menyimpan berkas Anda.
                 </p>
 
                 <div class="hero-actions">
@@ -58,35 +58,15 @@
                     <a href="panduan.html" class="btn btn-secondary">
                         Cara Kerja
                     </a>
+                    <a href="tentang.html" class="btn btn-ghost">
+                        Lihat Benchmark
+                    </a>
                 </div>
 
                 <div class="hero-specs">
                     <span>Privasi: <strong>0 Byte Disimpan</strong></span>
                     <span>Mesin: <strong>{{ model_info.enabled_count }} Algoritma Aktif</strong></span>
                     <span>Pemindaian: <strong>{{ live_stats.total_scans }} berkas</strong></span>
-                </div>
-            </div>
-
-            <!-- Live Active Engines Summary Card -->
-            <div class="system-card">
-                <div class="system-card-head">
-                    <span>MESIN DETEKSI AKTIF</span>
-                    <span class="chip chip-real" style="padding: 1px 6px; font-size: 10px;">{{ model_info.enabled_count }} SIAP</span>
-                </div>
-                <div class="system-card-body">
-                    {% for algo in model_info.available_algorithms %}
-                    <div class="engine-row">
-                        <div>
-                            <div class="engine-row-title">{{ algo.name }}</div>
-                            <div class="engine-row-sub">{{ algo.type }}{% if algo.accuracy %} &bull; Akurasi {{ algo.accuracy }}%{% endif %}</div>
-                        </div>
-                        {% if algo.is_default %}
-                        <span class="chip chip-accent">DEFAULT</span>
-                        {% else %}
-                        <span class="chip chip-real">AKTIF</span>
-                        {% endif %}
-                    </div>
-                    {% endfor %}
                 </div>
             </div>
         </section>
