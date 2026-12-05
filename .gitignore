@@ -39,6 +39,8 @@ models/candidate*.pt
 models/community_forensics.safetensors
 models/smaug/
 models/siglip2/
+models/openfake_swinv2/
+models/openfake_swinv2_lora/
 models/detectra_openfake.onnx
 models/trained_*.pt
 models/custom_*

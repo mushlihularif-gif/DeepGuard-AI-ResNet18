@@ -13,9 +13,17 @@ from werkzeug.security import check_password_hash, generate_password_hash
 DEFAULT_CONFIG = {
     "default_algorithm": "ensemble",
     "decision_threshold": 0.50,
-    "enabled_algorithms": ["ensemble", "smaug", "detectra", "vit", "convnext_tiny", "resnet18", "ela"],
-    "ensemble_mode": "noisy_or",
-    "ensemble_weights": {"smaug": 0.96, "vit": 0.92, "detectra": 0.65, "convnext_tiny": 0.0, "resnet18": 0.75, "ela": 0.0},
+    "enabled_algorithms": ["ensemble", "swinv2", "smaug", "detectra", "vit", "convnext_tiny", "resnet18", "ela"],
+    "ensemble_mode": "log_odds",
+    "ensemble_weights": {
+        "swinv2": 0.60,
+        "smaug": 0.30,
+        "vit": 0.40,
+        "detectra": 0.15,
+        "convnext_tiny": 0.0,
+        "resnet18": 0.0,
+        "ela": 0.0,
+    },
     "active_resnet_checkpoint": "models/resnet18_model.pt",
 }
 

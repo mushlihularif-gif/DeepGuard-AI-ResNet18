@@ -222,3 +222,69 @@ class GenericONNXDetector:
         probs = exps / np.sum(exps)
         idx = min(max(self.ai_idx, 0), probs.size - 1)
         return float(max(0.0, min(1.0, probs[idx])))
+
+
+class OpenFakeSwinV2Detector:
+    """Official Mila/McGill OpenFake SwinV2-Base (2026-05-28) with optional Text-Graphics LoRA merged in pure PyTorch.
+
+    The Text-Graphics LoRA adapter specifically eliminates false positives on real documents, handwritten notes,
+    screenshots, diagrams, and text graphics while maintaining SOTA 2026 AI detection recall.
+    Uses the official Demo temperature T=2.0 (label 0=real, 1=fake).
+    """
+
+    def __init__(self, model_dir, lora_dir=None, device="cuda", temperature=2.0):
+        import json as _json
+        import torch
+        from safetensors.torch import load_file
+        from transformers import AutoImageProcessor, AutoModelForImageClassification
+
+        self.model_dir = Path(model_dir)
+        self.lora_dir = Path(lora_dir) if lora_dir else None
+        self.device = device if (device == "cuda" and torch.cuda.is_available()) else "cpu"
+        self.temperature = float(temperature)
+        self.processor = AutoImageProcessor.from_pretrained(str(self.model_dir))
+        self.model = AutoModelForImageClassification.from_pretrained(str(self.model_dir))
+
+        # Bit-exact pure-PyTorch LoRA weight merge (zero peft runtime dependency or overhead)
+        if self.lora_dir and (self.lora_dir / "adapter_model.safetensors").exists():
+            acfg = _json.loads((self.lora_dir / "adapter_config.json").read_text(encoding="utf-8"))
+            scaling = float(acfg.get("lora_alpha", 64)) / float(acfg.get("r", 32))
+            lora_sd = load_file(str(self.lora_dir / "adapter_model.safetensors"))
+            base_sd = self.model.state_dict()
+            merged = 0
+            # Direct modules_to_save (e.g. classifier.weight / classifier.bias)
+            for k, v in lora_sd.items():
+                if ".lora_A." in k or ".lora_B." in k:
+                    continue
+                clean_k = k.replace("base_model.model.", "")
+                if clean_k in base_sd:
+                    base_sd[clean_k] = v.to(base_sd[clean_k].dtype)
+                    merged += 1
+            # Low-rank deltas: W <- W + scaling * (B @ A)
+            for k in lora_sd:
+                if not k.endswith(".lora_A.weight"):
+                    continue
+                prefix = k[: -len(".lora_A.weight")]
+                b_key = prefix + ".lora_B.weight"
+                target_k = prefix.replace("base_model.model.", "") + ".weight"
+                if b_key in lora_sd and target_k in base_sd:
+                    A = lora_sd[k].float()
+                    B = lora_sd[b_key].float()
+                    base_sd[target_k] = (base_sd[target_k].float() + scaling * (B @ A)).to(base_sd[target_k].dtype)
+                    merged += 1
+            self.model.load_state_dict(base_sd, strict=True)
+            self.lora_merged_layers = merged
+        else:
+            self.lora_merged_layers = 0
+
+        self.model = self.model.to(self.device).eval()
+
+    def predict_prob_fake(self, rgb_image):
+        import torch
+
+        inputs = self.processor(images=rgb_image, return_tensors="pt")
+        inputs = {k: v.to(self.device) for k, v in inputs.items()}
+        with torch.inference_mode():
+            logits = self.model(**inputs).logits[0].float()
+            probs = torch.softmax(logits / self.temperature, dim=-1)
+        return float(max(0.0, min(1.0, probs[1].item())))

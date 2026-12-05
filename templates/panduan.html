@@ -17,7 +17,6 @@
             <a href="index.html" class="brand">
                 <img src="/static/img/logo_deteksi_citra_ai.png" alt="DeepGuard AI" class="brand-logo">
                 <span class="brand-name">DeepGuard AI</span>
-                <span class="brand-tag">FORENSICS</span>
             </a>
             <nav class="nav-group">
                 <a href="index.html" class="nav-link">Beranda</a>
@@ -33,77 +32,69 @@
     <main class="page-wrap">
         <div class="page-head">
             <div>
-                <h1 class="page-title">Cara Menggunakan DeepGuard AI</h1>
-                <p class="page-subtitle">Tiga langkah cepat memeriksa keaslian gambar dan membaca hasilnya.</p>
+                <h1 class="page-title">Panduan Singkat</h1>
+                <p class="page-subtitle">Tiga langkah cepat memeriksa keaslian gambar.</p>
             </div>
             <a href="deteksi.html" class="btn btn-primary btn-sm">Buka Deteksi &rarr;</a>
         </div>
 
         <!-- 3 Simple Steps -->
-        <section class="grid-3" style="margin-bottom: 20px;">
+        <section class="grid-3" style="margin-bottom: 18px;">
             <div class="cap-card">
-                <div class="cap-num">LANGKAH 01</div>
+                <div class="cap-num">01</div>
                 <h3 class="cap-title">Unggah Gambar</h3>
-                <p class="cap-desc">Pilih atau tarik berkas JPG/PNG (maks. 10 MB) ke kotak pratinjau. Gambar tidak disimpan di server.</p>
+                <p class="cap-desc">Tarik atau pilih berkas JPG/PNG (maks. 10 MB). Berkas tidak disimpan di server.</p>
             </div>
             <div class="cap-card">
-                <div class="cap-num">LANGKAH 02</div>
-                <h3 class="cap-title">Pilih Algoritma &amp; Pindai</h3>
-                <p class="cap-desc">Gunakan <strong>Ensemble SOTA</strong> (rekomendasi paling akurat) atau pilih algoritma lain, lalu klik <strong>Pindai Gambar</strong>.</p>
+                <div class="cap-num">02</div>
+                <h3 class="cap-title">Pindai</h3>
+                <p class="cap-desc">Gunakan <strong>Ensemble SOTA</strong> (paling akurat) lalu klik <strong>Pindai Gambar</strong>.</p>
             </div>
             <div class="cap-card">
-                <div class="cap-num">LANGKAH 03</div>
-                <h3 class="cap-title">Lihat Skor &amp; Bandingkan</h3>
-                <p class="cap-desc">Hasil langsung menampilkan status <strong>Foto Asli</strong> atau <strong>Gambar AI</strong>. Klik kartu algoritma lain untuk membandingkan secara instan.</p>
+                <div class="cap-num">03</div>
+                <h3 class="cap-title">Lihat Hasil</h3>
+                <p class="cap-desc">Status <strong>Foto Asli</strong> atau <strong>Gambar AI</strong> muncul langsung beserta perbandingan tiap model.</p>
             </div>
         </section>
 
-        <!-- Concise Guide & Specs -->
-        <section class="grid-2">
-            <div class="panel">
+        <!-- Equal-Height Guide & Specs -->
+        <section class="grid-2" style="align-items: stretch;">
+            <div class="panel" style="display: flex; flex-direction: column;">
                 <div class="panel-head">
-                    <h2 class="panel-title">Lapisan Tampilan Pratinjau</h2>
-                    <span class="chip">OPSIONAL</span>
+                    <h2 class="panel-title">Lapisan Pratinjau</h2>
                 </div>
-                <div class="panel-body">
+                <div class="panel-body" style="flex: 1;">
                     <div class="finding-list" style="margin-bottom: 0;">
                         <div class="finding-item st-info">
-                            <div class="finding-top">
-                                <span class="finding-title">Peta Fokus</span>
-                            </div>
-                            <div class="finding-detail">Menandai area gambar (merah/kuning) yang paling memengaruhi penilaian model.</div>
+                            <div class="finding-top"><span class="finding-title">Peta Fokus</span></div>
+                            <div class="finding-detail">Menandai area paling berpengaruh pada penilaian AI.</div>
                         </div>
                         <div class="finding-item st-warn">
-                            <div class="finding-top">
-                                <span class="finding-title">Kompresi</span>
-                            </div>
-                            <div class="finding-detail">Menampilkan perbedaan tingkat kompresi antar bagian gambar untuk melihat potensi editan.</div>
+                            <div class="finding-top"><span class="finding-title">Kompresi</span></div>
+                            <div class="finding-detail">Menunjukkan selisih tingkat kompresi antar bagian gambar.</div>
                         </div>
                         <div class="finding-item st-ok">
-                            <div class="finding-top">
-                                <span class="finding-title">Frekuensi</span>
-                            </div>
-                            <div class="finding-detail">Menampilkan pola frekuensi halus yang kerap muncul pada gambar hasil generator AI.</div>
+                            <div class="finding-top"><span class="finding-title">Frekuensi</span></div>
+                            <div class="finding-detail">Menampilkan pola frekuensi halus jejak generator AI.</div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="panel">
+            <div class="panel" style="display: flex; flex-direction: column;">
                 <div class="panel-head">
-                    <h2 class="panel-title">Ketentuan Berkas &amp; Privasi</h2>
-                    <span class="chip chip-real">AMAN</span>
+                    <h2 class="panel-title">Spesifikasi &amp; Privasi</h2>
                 </div>
-                <div class="panel-body">
+                <div class="panel-body" style="flex: 1;">
                     <div class="table-wrap">
                         <table class="data-table">
                             <tbody>
                                 <tr>
-                                    <td style="color: var(--text-secondary);">Format Gambar</td>
+                                    <td style="color: var(--text-secondary);">Format</td>
                                     <td class="mono">JPG, JPEG, PNG</td>
                                 </tr>
                                 <tr>
-                                    <td style="color: var(--text-secondary);">Ukuran Maksimal</td>
+                                    <td style="color: var(--text-secondary);">Batas Ukuran</td>
                                     <td class="mono">10 MB</td>
                                 </tr>
                                 <tr>
@@ -111,12 +102,12 @@
                                     <td class="mono">{{ '%.0f%%'|format(model_info.decision_threshold * 100) }}</td>
                                 </tr>
                                 <tr>
-                                    <td style="color: var(--text-secondary);">Tanda Tangan AI (C2PA)</td>
-                                    <td class="mono">Otomatis dicek jika ada</td>
+                                    <td style="color: var(--text-secondary);">C2PA Signature</td>
+                                    <td class="mono">Verifikasi lokal otomatis</td>
                                 </tr>
                                 <tr>
-                                    <td style="color: var(--text-secondary);">Penyimpanan Gambar</td>
-                                    <td class="mono" style="color: var(--real);">0 Byte (tidak disimpan)</td>
+                                    <td style="color: var(--text-secondary);">Penyimpanan</td>
+                                    <td class="mono" style="color: var(--real);">0 Byte (RAM saja)</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -128,7 +119,7 @@
 
     <footer class="site-footer">
         <div class="footer-inner">
-            <span><strong>DeepGuard AI</strong> &bull; Deteksi Keaslian Citra Digital</span>
+            <span><strong>DeepGuard AI</strong></span>
             <span class="mono">0 Byte Retention &bull; <a href="/admin/login" style="color: var(--text-secondary); text-decoration: underline;">Portal Admin</a></span>
         </div>
     </footer>

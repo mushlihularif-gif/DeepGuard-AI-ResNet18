@@ -17,7 +17,6 @@
             <a href="index.html" class="brand">
                 <img src="/static/img/logo_deteksi_citra_ai.png" alt="DeepGuard AI" class="brand-logo">
                 <span class="brand-name">DeepGuard AI</span>
-                <span class="brand-tag">FORENSICS</span>
             </a>
             <nav class="nav-group">
                 <a href="index.html" class="nav-link">Beranda</a>
@@ -33,17 +32,17 @@
     <main class="page-wrap">
         <div class="page-head">
             <div>
-                <h1 class="page-title">Benchmark Akurasi Algoritma</h1>
-                <p class="page-subtitle">Hasil pengujian nyata seluruh mesin pada citra tak terlihat dari berbagai generator AI modern.</p>
+                <h1 class="page-title">Benchmark Akurasi</h1>
+                <p class="page-subtitle">Pengujian nyata pada {{ benchmarks.sota.n_total_unseen if benchmarks.sota else '244' }} citra tak terlihat dari berbagai generator AI modern.</p>
             </div>
             <a href="deteksi.html" class="btn btn-primary btn-sm">Coba Deteksi &rarr;</a>
         </div>
 
         {% if benchmarks.sota %}
-        <section class="panel" style="margin-bottom: 20px;">
+        <section class="panel" style="margin-bottom: 18px;">
             <div class="panel-head">
-                <h2 class="panel-title">Perbandingan Performa Mesin Deteksi</h2>
-                <span class="chip chip-real">TERUKUR · {{ benchmarks.sota.n_total_unseen or benchmarks.sota.n }} CITRA UJI</span>
+                <h2 class="panel-title">Performa Mesin Deteksi</h2>
+                <span class="chip chip-real">{{ benchmarks.sota.n_total_unseen or benchmarks.sota.n }} CITRA UJI</span>
             </div>
             <div class="table-wrap" style="border: none; border-radius: 0;">
                 <table class="data-table">
@@ -51,32 +50,42 @@
                         <tr>
                             <th>Algoritma</th>
                             <th>Akurasi Gabungan</th>
-                            <th>Uji Lintas Generator</th>
-                            <th>Uji OpenFake 2026</th>
-                            <th>Salah Tuduh Foto Asli</th>
+                            <th>Lintas Generator</th>
+                            <th>OpenFake 2026</th>
+                            <th>Salah Deteksi Foto Asli</th>
                             <th>Kecepatan</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr class="row-active">
-                            <td><strong>Ensemble SOTA</strong> <span class="chip chip-real" style="margin-left: 6px; padding: 1px 5px; font-size: 9.5px;">REKOMENDASI</span></td>
+                            <td><strong>Ensemble SOTA</strong> <span class="chip chip-real" style="margin-left: 6px; padding: 1px 5px; font-size: 9.5px;">TERBAIK</span></td>
                             <td class="mono" style="color: var(--real); font-weight: 700;">{{ benchmarks.sota.models.ensemble_noisy_or.combined244_accuracy or benchmarks.sota.models.ensemble_noisy_or.accuracy }}%</td>
                             <td class="mono">{{ benchmarks.sota.models.ensemble_noisy_or.accuracy }}%</td>
                             <td class="mono">{{ benchmarks.sota.models.ensemble_noisy_or.openfake2026_accuracy or '—' }}%</td>
                             <td class="mono" style="color: var(--real);">{{ benchmarks.sota.models.ensemble_noisy_or.combined244_real_fpr if benchmarks.sota.models.ensemble_noisy_or.combined244_real_fpr is defined else benchmarks.sota.models.ensemble_noisy_or.real_fpr }}%</td>
-                            <td class="mono" style="color: var(--text-secondary);">~{{ benchmarks.sota.models.ensemble_noisy_or.avg_ms or '978' }} ms</td>
+                            <td class="mono" style="color: var(--text-secondary);">~{{ benchmarks.sota.models.ensemble_noisy_or.avg_ms or '705' }} ms</td>
                         </tr>
+                        {% if benchmarks.sota.models.swinv2 %}
+                        <tr>
+                            <td><strong>OpenFake SwinV2</strong></td>
+                            <td class="mono" style="color: var(--real); font-weight: 600;">{{ benchmarks.sota.models.swinv2.combined244_accuracy }}%</td>
+                            <td class="mono">{{ benchmarks.sota.models.swinv2.accuracy }}%</td>
+                            <td class="mono">{{ benchmarks.sota.models.swinv2.openfake2026_accuracy }}%</td>
+                            <td class="mono" style="color: var(--real);">{{ benchmarks.sota.models.swinv2.combined244_real_fpr }}%</td>
+                            <td class="mono" style="color: var(--text-secondary);">{{ benchmarks.sota.models.swinv2.avg_ms }} ms</td>
+                        </tr>
+                        {% endif %}
                         <tr>
                             <td><strong>Smaug-AI</strong></td>
-                            <td class="mono" style="color: var(--real); font-weight: 600;">{{ benchmarks.sota.models.smaug.combined244_accuracy or benchmarks.sota.models.smaug.accuracy }}%</td>
+                            <td class="mono" style="font-weight: 600;">{{ benchmarks.sota.models.smaug.combined244_accuracy or benchmarks.sota.models.smaug.accuracy }}%</td>
                             <td class="mono">{{ benchmarks.sota.models.smaug.accuracy }}%</td>
                             <td class="mono">{{ benchmarks.sota.models.smaug.openfake2026_accuracy or '—' }}%</td>
-                            <td class="mono" style="color: var(--real);">{{ benchmarks.sota.models.smaug.combined244_real_fpr if benchmarks.sota.models.smaug.combined244_real_fpr is defined else benchmarks.sota.models.smaug.real_fpr }}%</td>
+                            <td class="mono">{{ benchmarks.sota.models.smaug.combined244_real_fpr if benchmarks.sota.models.smaug.combined244_real_fpr is defined else benchmarks.sota.models.smaug.real_fpr }}%</td>
                             <td class="mono" style="color: var(--text-secondary);">{{ benchmarks.sota.models.smaug.avg_ms }} ms</td>
                         </tr>
                         <tr>
                             <td><strong>Detectra-OpenFake</strong></td>
-                            <td class="mono" style="font-weight: 600;">{{ benchmarks.sota.models.detectra.combined244_accuracy or benchmarks.sota.models.detectra.accuracy }}%</td>
+                            <td class="mono">{{ benchmarks.sota.models.detectra.combined244_accuracy or benchmarks.sota.models.detectra.accuracy }}%</td>
                             <td class="mono">{{ benchmarks.sota.models.detectra.accuracy }}%</td>
                             <td class="mono">{{ benchmarks.sota.models.detectra.openfake2026_accuracy or '—' }}%</td>
                             <td class="mono">{{ benchmarks.sota.models.detectra.combined244_real_fpr if benchmarks.sota.models.detectra.combined244_real_fpr is defined else benchmarks.sota.models.detectra.real_fpr }}%</td>
@@ -96,7 +105,7 @@
                             <td class="mono">{{ benchmarks.sota.models.convnext_tiny.combined244_accuracy or benchmarks.sota.models.convnext_tiny.accuracy }}%</td>
                             <td class="mono">{{ benchmarks.sota.models.convnext_tiny.accuracy }}%</td>
                             <td class="mono">{{ benchmarks.sota.models.convnext_tiny.openfake2026_accuracy or '—' }}%</td>
-                            <td class="mono">{{ benchmarks.sota.models.convnext_tiny.openfake2026_real_fpr or benchmarks.sota.models.convnext_tiny.real_fpr }}%</td>
+                            <td class="mono">{{ benchmarks.sota.models.convnext_tiny.combined244_real_fpr or benchmarks.sota.models.convnext_tiny.real_fpr }}%</td>
                             <td class="mono" style="color: var(--text-secondary);">{{ benchmarks.sota.models.convnext_tiny.avg_ms }} ms</td>
                         </tr>
                         {% endif %}
@@ -105,7 +114,7 @@
                             <td class="mono">{{ benchmarks.sota.models.resnet18.combined244_accuracy or benchmarks.sota.models.resnet18.accuracy }}%</td>
                             <td class="mono">{{ benchmarks.sota.models.resnet18.accuracy }}%</td>
                             <td class="mono">{{ benchmarks.sota.models.resnet18.openfake2026_accuracy or '—' }}%</td>
-                            <td class="mono">{{ benchmarks.sota.models.resnet18.openfake2026_real_fpr or benchmarks.sota.models.resnet18.real_fpr }}%</td>
+                            <td class="mono">{{ benchmarks.sota.models.resnet18.combined244_real_fpr or benchmarks.sota.models.resnet18.real_fpr }}%</td>
                             <td class="mono" style="color: var(--text-secondary);">{{ benchmarks.sota.models.resnet18.avg_ms }} ms</td>
                         </tr>
                     </tbody>
@@ -113,31 +122,12 @@
             </div>
         </section>
         {% endif %}
-
-        <!-- Clean 3-Card Security Guarantees -->
-        <section class="grid-3">
-            <div class="cap-card">
-                <div class="cap-num">PRIVASI</div>
-                <h3 class="cap-title">Tanpa Penyimpanan Disk</h3>
-                <p class="cap-desc">Seluruh gambar yang diunggah pengguna hanya diproses di memori dan langsung dibersihkan.</p>
-            </div>
-            <div class="cap-card">
-                <div class="cap-num">TRANSPARAN</div>
-                <h3 class="cap-title">Angka Terukur Nyata</h3>
-                <p class="cap-desc">Semua skor akurasi di atas berasal dari pengujian langsung pada data uji yang tidak pernah dilatih.</p>
-            </div>
-            <div class="cap-card">
-                <div class="cap-num">VERIFIKASI ASAL</div>
-                <h3 class="cap-title">Dukungan C2PA Offline</h3>
-                <p class="cap-desc">Tanda tangan digital C2PA pada gambar diverifikasi secara lokal tanpa mengirim berkas keluar server.</p>
-            </div>
-        </section>
     </main>
 
     <footer class="site-footer">
         <div class="footer-inner">
-            <span><strong>DeepGuard AI</strong> &bull; Deteksi Keaslian Citra Digital</span>
-            <span class="mono">{{ model_info.device_name }} &bull; <a href="/admin/login" style="color: var(--text-secondary); text-decoration: underline;">Portal Admin</a></span>
+            <span><strong>DeepGuard AI</strong></span>
+            <span class="mono">0 Byte Retention &bull; <a href="/admin/login" style="color: var(--text-secondary); text-decoration: underline;">Portal Admin</a></span>
         </div>
     </footer>
 

@@ -120,38 +120,65 @@
       "combined244_real_fpr": 28.6
     },
     "ensemble_noisy_or": {
-      "accuracy": 98.8,
-      "balanced_accuracy": 99.0,
+      "mode": "bayesian_log_odds",
+      "accuracy": 97.6,
+      "balanced_accuracy": 98.1,
       "real_fpr": 0.0,
-      "ai_recall": 98.1,
+      "ai_recall": 96.2,
       "confusion": [
         [
           32,
           0
         ],
         [
-          1,
-          51
+          2,
+          50
         ]
       ],
-      "avg_ms": 978.6,
-      "jpeg75_accuracy": 94.0,
-      "jpeg75_balanced_accuracy": 95.2,
+      "avg_ms": 704.7,
+      "jpeg75_accuracy": 85.7,
+      "jpeg75_balanced_accuracy": 88.5,
       "jpeg75_real_fpr": 0.0,
-      "jpeg75_ai_recall": 90.4,
-      "openfake2026_accuracy": 95.0,
-      "openfake2026_balanced_accuracy": 95.0,
-      "openfake2026_real_fpr": 6.2,
+      "jpeg75_ai_recall": 76.9,
+      "openfake2026_accuracy": 98.1,
+      "openfake2026_balanced_accuracy": 98.1,
+      "openfake2026_real_fpr": 0.0,
       "openfake2026_ai_recall": 96.2,
-      "combined244_accuracy": 96.3,
-      "combined244_balanced_accuracy": 96.3,
-      "combined244_real_fpr": 4.5,
-      "combined244_ai_recall": 97.0,
+      "combined244_accuracy": 98.0,
+      "combined244_balanced_accuracy": 98.1,
+      "combined244_real_fpr": 0.0,
+      "combined244_ai_recall": 96.2,
       "weights": {
-        "smaug": 0.96,
-        "vit": 0.92,
-        "detectra": 0.65
+        "swinv2": 0.6,
+        "smaug": 0.3,
+        "vit": 0.4,
+        "detectra": 0.15
       }
+    },
+    "swinv2": {
+      "accuracy": 95.2,
+      "balanced_accuracy": 96.2,
+      "real_fpr": 0.0,
+      "ai_recall": 92.3,
+      "confusion": [
+        [
+          32,
+          0
+        ],
+        [
+          4,
+          48
+        ]
+      ],
+      "avg_ms": 57.5,
+      "jpeg75_accuracy": 84.5,
+      "jpeg75_real_fpr": 0.0,
+      "openfake2026_accuracy": 97.5,
+      "openfake2026_real_fpr": 0.0,
+      "combined244_accuracy": 96.7,
+      "combined244_balanced_accuracy": 97.0,
+      "combined244_real_fpr": 0.0,
+      "combined244_ai_recall": 93.9
     }
   }
 }

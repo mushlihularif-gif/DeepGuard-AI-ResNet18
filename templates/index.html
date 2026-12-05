@@ -17,7 +17,6 @@
             <a href="index.html" class="brand">
                 <img src="/static/img/logo_deteksi_citra_ai.png" alt="DeepGuard AI" class="brand-logo">
                 <span class="brand-name">DeepGuard AI</span>
-                <span class="brand-tag">FORENSICS</span>
             </a>
             <nav class="nav-group">
                 <a href="index.html" class="nav-link active">Beranda</a>
@@ -30,104 +29,64 @@
         </div>
     </header>
 
-    <main class="page-wrap">
+    <main class="page-wrap home-wrap">
 
-        <!-- Executive Hero Section (Balanced, Compact, Zero Clutter) -->
+        <!-- Centered Minimal Hero with Signature Optical Scan Headline -->
         <section class="hero-section hero-single">
             <div class="hero-single-inner">
-                <div style="margin-bottom: 14px;">
-                    <span class="chip chip-accent">
-                        <span class="status-dot"></span>
-                        ONLINE &bull; {{ model_info.device_name }}
-                    </span>
+                <div class="scan-title-frame" aria-label="Deteksi Keaslian Citra dan Konten Generative AI">
+                    <span class="sf-corner tl"></span>
+                    <span class="sf-corner tr"></span>
+                    <span class="sf-corner bl"></span>
+                    <span class="sf-corner br"></span>
+                    <h1 class="hero-headline scan-title">
+                        Deteksi Keaslian Citra &amp; Konten Generative AI
+                    </h1>
                 </div>
 
-                <h1 class="hero-headline">
-                    Deteksi Keaslian Citra &amp; Konten Generative AI
-                </h1>
-
                 <p class="hero-lead">
-                    Periksa apakah sebuah gambar adalah foto asli atau buatan AI secara cepat, akurat, dan tanpa menyimpan berkas Anda.
+                    Verifikasi apakah gambar merupakan foto asli atau buatan AI dalam hitungan detik.
                 </p>
 
                 <div class="hero-actions">
                     <a href="deteksi.html" class="btn btn-primary">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                        Mulai Deteksi Gambar
+                        Mulai Deteksi
                     </a>
-                    <a href="panduan.html" class="btn btn-secondary">
-                        Cara Kerja
-                    </a>
-                    <a href="tentang.html" class="btn btn-ghost">
+                    <a href="tentang.html" class="btn btn-secondary">
                         Lihat Benchmark
                     </a>
-                </div>
-
-                <div class="hero-specs">
-                    <span>Privasi: <strong>0 Byte Disimpan</strong></span>
-                    <span>Mesin: <strong>{{ model_info.enabled_count }} Algoritma Aktif</strong></span>
-                    <span>Pemindaian: <strong>{{ live_stats.total_scans }} berkas</strong></span>
                 </div>
             </div>
         </section>
 
-        <!-- Clean 4-Metric KPI Strip -->
-        <section class="grid-4" style="margin-bottom: 22px;">
+        <!-- Clean Symmetrical 3-Card Metrics -->
+        <section class="grid-3">
             <div class="kpi-card">
                 <div class="kpi-label">
                     <span>Akurasi Ensemble SOTA</span>
-                    <span class="chip chip-real" style="padding: 1px 5px; font-size: 10px;">TERBAIK</span>
+                    <span class="chip chip-real" style="padding: 1px 6px; font-size: 10px;">TERUJI</span>
                 </div>
                 <div class="kpi-value" style="color: var(--real);">{{ '%.1f%%'|format(benchmarks.sota.models.ensemble_noisy_or.combined244_accuracy or benchmarks.sota.models.ensemble_noisy_or.accuracy) if benchmarks.sota else '—' }}</div>
-                <div class="kpi-foot">Uji lintas {{ benchmarks.sota.n_total_unseen if benchmarks.sota else '—' }} citra modern</div>
+                <div class="kpi-foot">{{ benchmarks.sota.n_total_unseen if benchmarks.sota else '—' }} citra uji lintas generator AI</div>
             </div>
 
             <div class="kpi-card">
                 <div class="kpi-label">
                     <span>Ketepatan Foto Asli</span>
-                    <span class="chip chip-real" style="padding: 1px 5px; font-size: 10px;">PRESISI</span>
+                    <span class="chip chip-accent" style="padding: 1px 6px; font-size: 10px;">PRESISI</span>
                 </div>
-                <div class="kpi-value">{{ '%.1f%%'|format(100.0 - benchmarks.sota.models.ensemble_noisy_or.combined244_real_fpr) if benchmarks.sota and benchmarks.sota.models.ensemble_noisy_or.combined244_real_fpr is defined else '98.8%' }}</div>
-                <div class="kpi-foot">Minim salah tuduh pada foto asli</div>
+                <div class="kpi-value">{{ '%.1f%%'|format(100.0 - benchmarks.sota.models.ensemble_noisy_or.combined244_real_fpr) if benchmarks.sota and benchmarks.sota.models.ensemble_noisy_or.combined244_real_fpr is defined else '100.0%' }}</div>
+                <div class="kpi-foot">{{ '%.1f%%'|format(benchmarks.sota.models.ensemble_noisy_or.combined244_real_fpr) if benchmarks.sota and benchmarks.sota.models.ensemble_noisy_or.combined244_real_fpr is defined else '0.0%' }} salah deteksi pada foto asli</div>
             </div>
 
             <div class="kpi-card">
                 <div class="kpi-label">
-                    <span>Akselerator</span>
-                    <span class="chip chip-accent" style="padding: 1px 5px; font-size: 10px;">{{ model_info.device|upper }}</span>
-                </div>
-                <div class="kpi-value" style="font-size: 18px; padding-top: 4px;">{{ 'CUDA GPU' if model_info.device == 'cuda' else 'CPU' }}</div>
-                <div class="kpi-foot">{{ model_info.device_name }}</div>
-            </div>
-
-            <div class="kpi-card">
-                <div class="kpi-label">
-                    <span>Privasi Gambar</span>
-                    <span class="chip chip-real" style="padding: 1px 5px; font-size: 10px;">AMAN</span>
+                    <span>Privasi Berkas</span>
+                    <span class="chip chip-real" style="padding: 1px 6px; font-size: 10px;">AMAN</span>
                 </div>
                 <div class="kpi-value">0 Byte</div>
-                <div class="kpi-foot">Tidak disimpan ke server</div>
-            </div>
-        </section>
-
-        <!-- Clean 3-Card Highlights -->
-        <section class="grid-3">
-            <div class="cap-card">
-                <div class="cap-num">01 / MULTI-ALGORITMA</div>
-                <h3 class="cap-title">Pilih &amp; Bandingkan Instan</h3>
-                <p class="cap-desc">Bandingkan skor beberapa algoritma AI sekaligus hanya dari satu kali unggah gambar.</p>
-            </div>
-
-            <div class="cap-card">
-                <div class="cap-num">02 / VISUALISASI AREA</div>
-                <h3 class="cap-title">Peta Fokus &amp; Kompresi</h3>
-                <p class="cap-desc">Lihat bagian gambar yang paling memengaruhi penilaian sistem secara visual langsung di pratinjau.</p>
-            </div>
-
-            <div class="cap-card">
-                <div class="cap-num">03 / PRIVASI PENUH</div>
-                <h3 class="cap-title">Pemrosesan Tanpa Simpan</h3>
-                <p class="cap-desc">Gambar yang Anda unggah hanya diproses sementara di memori dan langsung dihapus setelah selesai.</p>
+                <div class="kpi-foot">Gambar tidak pernah disimpan di server</div>
             </div>
         </section>
 
@@ -135,7 +94,7 @@
 
     <footer class="site-footer">
         <div class="footer-inner">
-            <span><strong>DeepGuard AI</strong> &bull; Deteksi Keaslian Citra Digital</span>
+            <span><strong>DeepGuard AI</strong></span>
             <span class="mono">0 Byte Retention &bull; <a href="/admin/login" style="color: var(--text-secondary); text-decoration: underline;">Portal Admin</a></span>
         </div>
     </footer>

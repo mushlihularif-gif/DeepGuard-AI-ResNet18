@@ -17,7 +17,6 @@
             <a href="index.html" class="brand">
                 <img src="/static/img/logo_deteksi_citra_ai.png" alt="DeepGuard AI" class="brand-logo">
                 <span class="brand-name">DeepGuard AI</span>
-                <span class="brand-tag">FORENSICS</span>
             </a>
             <nav class="nav-group">
                 <a href="index.html" class="nav-link">Beranda</a>
@@ -28,47 +27,29 @@
         </div>
     </header>
 
-    <main class="page-wrap">
+    <main class="page-wrap" style="padding-top: 20px; padding-bottom: 32px;">
 
-        <!-- Compact Workspace Header -->
-        <div class="page-head">
-            <div>
-                <h1 class="page-title">Deteksi Keaslian Citra</h1>
-                <p class="page-subtitle">Unggah gambar, pilih algoritma, dan lihat hasilnya secara instan.</p>
-            </div>
-            <div style="display: flex; gap: 8px; align-items: center;">
-                <span class="chip" id="hardwareChip">{{ model_info.device_name }}</span>
-                <span class="chip chip-accent" id="thresholdChip">Ambang {{ '%.0f%%'|format(model_info.decision_threshold * 100) }}</span>
-            </div>
-        </div>
-
-        <!-- Clean Algorithm Command Deck -->
-        <section class="algo-deck" aria-label="Pemilihan Algoritma Deteksi">
-            <div class="algo-deck-head">
-                <div class="algo-deck-title">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
-                    <span>Pilih Algoritma</span>
-                </div>
-                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                    <span class="chip chip-real" id="algoCountChip">{{ model_info.enabled_count }} AKTIF</span>
-                    <span class="mono" style="font-size: 11px; color: var(--text-muted);" id="algoSwitchHint">Klik kartu untuk beralih instan</span>
-                </div>
+        <!-- Compact Symmetrical Algorithm Selector Strip (Zero Empty Gaps) -->
+        <section class="algo-strip" aria-label="Pemilihan Algoritma Deteksi">
+            <div class="algo-strip-head">
+                <span class="algo-strip-label">Algoritma Deteksi</span>
+                <span class="mono" style="font-size: 11px; color: var(--text-muted);" id="algoSwitchHint">Pilih mesin untuk melihat skor</span>
             </div>
 
-            <div class="algo-cards-grid" id="algoTabs">
+            <div class="algo-pills-grid" id="algoTabs">
                 {% for algo in model_info.available_algorithms %}
                 <button type="button"
-                        class="algo-card algo-tab {% if algo.is_default %}active{% endif %}"
+                        class="algo-pill algo-tab {% if algo.is_default %}active{% endif %}"
                         data-algo="{{ algo.id }}"
                         data-name="{{ algo.name }}"
                         data-input="{{ algo.input_size }}">
-                    <div class="algo-card-top">
-                        <span class="algo-card-name">
-                            <span class="algo-active-dot"></span>
-                            <span>{{ algo.name }}</span>
-                        </span>
+                    <span class="algo-pill-left">
+                        <span class="algo-active-dot"></span>
+                        <span>{{ algo.name }}</span>
+                    </span>
+                    <span class="algo-pill-right">
                         {% if algo.id == 'ensemble' %}
-                        <span class="algo-card-badge badge-best">TERBAIK{% if algo.accuracy %} · {{ algo.accuracy }}%{% endif %}</span>
+                        <span class="algo-card-badge badge-best">{% if algo.accuracy %}{{ algo.accuracy }}%{% else %}TERBAIK{% endif %}</span>
                         {% elif algo.accuracy %}
                         <span class="algo-card-badge badge-acc">{{ algo.accuracy }}%</span>
                         {% elif not algo.is_builtin %}
@@ -76,18 +57,14 @@
                         {% else %}
                         <span class="algo-card-badge badge-signal">SINYAL</span>
                         {% endif %}
-                    </div>
-                    <div class="algo-card-meta">
-                        <span>{{ algo.type }}</span>
-                        <span>{{ algo.input_size }}{% if algo.input_size is number %} px{% endif %}</span>
-                    </div>
-                    <div class="algo-live-pill hidden" id="algoLive-{{ algo.id }}"></div>
+                        <span class="algo-live-pill hidden" id="algoLive-{{ algo.id }}"></span>
+                    </span>
                 </button>
                 {% endfor %}
             </div>
         </section>
 
-        <!-- Symmetrical Two-Column Workspace -->
+        <!-- Strictly Symmetrical Equal-Height Two-Column Workspace -->
         <div class="workspace-grid">
 
             <!-- LEFT COLUMN: UNIFIED UPLOAD + PREVIEW + LASER SCANNER -->
@@ -98,7 +75,12 @@
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
                             Gambar Uji
                         </h2>
-                        <span class="chip" id="viewportStatusChip">SIAP</span>
+                        <div style="display: flex; align-items: center; gap: 8px; min-width: 0;">
+                            <span id="metaFileInline" class="inline-file-meta hidden">
+                                <span id="metaFileName">—</span> &middot; <span id="metaFileDim">—</span> &middot; <span id="metaFileSize">—</span>
+                            </span>
+                            <span class="chip" id="viewportStatusChip">SIAP</span>
+                        </div>
                     </div>
 
                     <div class="panel-body">
@@ -136,7 +118,7 @@
                             </div>
                         </div>
 
-                        <!-- Clean Visual Layer Switcher -->
+                        <!-- Compact Visual Layer Switcher -->
                         <div class="layer-switcher" id="layerSwitcher">
                             <button type="button" class="layer-btn active" data-layer="original" id="layerOriginal" disabled>Asli</button>
                             <button type="button" class="layer-btn" data-layer="gradcam" id="layerGradcam" disabled>Peta Fokus</button>
@@ -145,44 +127,21 @@
                         </div>
                         <div id="layerCaption" class="layer-caption"></div>
 
-                        <!-- Minimal File Info Strip (Only what users care about) -->
-                        <div class="meta-strip" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-                            <div class="meta-cell">
-                                <div class="meta-cell-k">Berkas</div>
-                                <div class="meta-cell-v" id="metaFileName">—</div>
-                            </div>
-                            <div class="meta-cell">
-                                <div class="meta-cell-k">Resolusi</div>
-                                <div class="meta-cell-v" id="metaFileDim">—</div>
-                            </div>
-                            <div class="meta-cell">
-                                <div class="meta-cell-k">Ukuran</div>
-                                <div class="meta-cell-v" id="metaFileSize">—</div>
-                            </div>
-                        </div>
-
-                        <!-- Primary Action Controls -->
-                        <div class="action-row">
+                        <!-- Unified Bottom Controls -->
+                        <div class="action-row" style="margin-top: 12px; flex-wrap: wrap;">
                             <button type="button" id="btnAnalyze" class="btn btn-primary" style="flex: 1;" disabled>
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                                 <span id="btnAnalyzeLabel">Pindai Gambar</span>
                             </button>
                             <button type="button" id="btnReset" class="btn btn-secondary">Reset</button>
-                        </div>
-
-                        <!-- Quick Test Samples -->
-                        <div class="sample-strip">
-                            <span class="sample-label">Coba Cepat:</span>
-                            <div style="display: flex; gap: 6px;">
-                                <button type="button" id="btnSampleReal" class="btn btn-ghost btn-sm">Foto Asli</button>
-                                <button type="button" id="btnSampleFake" class="btn btn-ghost btn-sm">Gambar AI</button>
-                            </div>
+                            <button type="button" id="btnSampleReal" class="btn btn-ghost btn-sm" title="Muat contoh foto asli">Foto Asli</button>
+                            <button type="button" id="btnSampleFake" class="btn btn-ghost btn-sm" title="Muat contoh gambar AI">Gambar AI</button>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- RIGHT COLUMN: CLEAN VERDICT, PROPORTIONAL BAR & ALGORITHM COMPARISON -->
+            <!-- RIGHT COLUMN: EQUAL-HEIGHT VERDICT, SPLIT BAR & COMPARISON -->
             <div class="workspace-right">
                 <div class="panel">
                     <div class="panel-head">
@@ -195,7 +154,7 @@
 
                     <div class="panel-body">
 
-                        <!-- Minimal Empty State -->
+                        <!-- Centered Minimal Empty State (Strictly Matches Left Panel Height) -->
                         <div id="emptyResultState" class="empty-result">
                             <div class="empty-result-icon">
                                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -204,7 +163,7 @@
                             <p>Unggah gambar di sebelah kiri lalu klik <strong>Pindai Gambar</strong>.</p>
                         </div>
 
-                        <!-- Active Result Panel (Clean & Jargon-Free) -->
+                        <!-- Active Result Panel (Clean, High-Signal, Zero Jargon) -->
                         <div id="activeResultPanel" class="hidden">
 
                             <!-- 1. Clear Verdict Banner -->
@@ -228,7 +187,7 @@
                                 </div>
                             </div>
 
-                            <!-- 2. Read-Only Proportional Split Bar -->
+                            <!-- 2. Proportional Split Bar -->
                             <div class="prob-block">
                                 <div class="prob-header-grid">
                                     <div>
@@ -259,32 +218,31 @@
                                 </div>
                             </div>
 
-                            <!-- 3. Simple Plain-Language Consensus Strip (Replaces technical jargon wall) -->
-                            <div id="consensusStrip" class="alert alert-info" style="margin-bottom: 16px; align-items: center; justify-content: space-between;">
+                            <!-- 3. 1-Line Consensus Strip -->
+                            <div id="consensusStrip" class="alert alert-info" style="margin-bottom: 12px; align-items: center;">
                                 <span id="consensusText" style="font-size: 12.5px;">—</span>
                             </div>
 
                             <!-- 4. Multi-Algorithm Comparison Table -->
                             <div class="section-subhead">
-                                <span>Perbandingan Antar Algoritma</span>
-                                <span style="font-size: 10.5px; color: var(--text-muted); text-transform: none; font-family: var(--font-sans);">Klik baris untuk melihat hasil model</span>
+                                <span>Perbandingan Algoritma</span>
                             </div>
-                            <div class="table-wrap" style="margin-bottom: 14px;">
+                            <div class="table-wrap" style="margin-bottom: 8px;">
                                 <table class="data-table">
                                     <thead>
                                         <tr>
                                             <th>Algoritma</th>
                                             <th>Asli</th>
                                             <th>AI</th>
-                                            <th>Keputusan</th>
+                                            <th>Hasil</th>
                                         </tr>
                                     </thead>
                                     <tbody id="comparisonTableBody"></tbody>
                                 </table>
                             </div>
 
-                            <!-- Minimal Result Actions -->
-                            <div class="action-row" style="margin-top: 8px;">
+                            <!-- Bottom Result Actions (Aligned with Left Panel Bottom) -->
+                            <div class="action-row result-footer-actions">
                                 <button type="button" id="btnNewScan" class="btn btn-secondary btn-sm" style="flex: 1;">Uji Gambar Lain</button>
                                 <button type="button" id="btnDownloadJson" class="btn btn-ghost btn-sm">Unduh JSON</button>
                             </div>
@@ -300,7 +258,7 @@
 
     <footer class="site-footer">
         <div class="footer-inner">
-            <span><strong>DeepGuard AI</strong> &bull; Deteksi Keaslian Citra Digital</span>
+            <span><strong>DeepGuard AI</strong></span>
             <span class="mono">0 Byte Retention &bull; <a href="/admin/login" style="color: var(--text-secondary); text-decoration: underline;">Portal Admin</a></span>
         </div>
     </footer>
@@ -320,6 +278,7 @@
         const viewportStatusChip = document.getElementById('viewportStatusChip');
         const validationAlert = document.getElementById('validationAlert');
 
+        const metaFileInline = document.getElementById('metaFileInline');
         const metaFileName = document.getElementById('metaFileName');
         const metaFileDim = document.getElementById('metaFileDim');
         const metaFileSize = document.getElementById('metaFileSize');
@@ -398,7 +357,7 @@
                 layerCaption.textContent = 'Area merah/kuning menandakan bagian gambar yang paling memengaruhi penilaian AI.';
             } else if (layerName === 'ela' && lastResponse?.visuals?.ela_map) {
                 previewImage.src = lastResponse.visuals.ela_map;
-                layerCaption.textContent = 'Area yang lebih terang menunjukkan perbedaan tingkat kompresi gambar.';
+                layerCaption.textContent = 'Area terang menunjukkan perbedaan tingkat kompresi gambar.';
             } else if (layerName === 'fft' && lastResponse?.visuals?.fft_spectrum) {
                 previewImage.src = lastResponse.visuals.fft_spectrum;
                 layerCaption.textContent = 'Pola frekuensi visual untuk mendeteksi jejak generator gambar.';
@@ -415,6 +374,9 @@
             document.querySelectorAll('.algo-live-pill').forEach(p => {
                 p.textContent = '';
                 p.className = 'algo-live-pill hidden';
+            });
+            document.querySelectorAll('.algo-pill').forEach(btn => {
+                btn.classList.remove('has-live');
             });
         }
 
@@ -464,6 +426,7 @@
             metaFileName.textContent = '—';
             metaFileDim.textContent = '—';
             metaFileSize.textContent = '—';
+            if (metaFileInline) metaFileInline.classList.add('hidden');
             btnAnalyze.disabled = true;
             btnAnalyzeLabel.textContent = 'Pindai Gambar';
 
@@ -502,6 +465,7 @@
             metaFileName.textContent = file.name;
             metaFileSize.textContent = formatBytes(file.size);
             metaFileDim.textContent = '...';
+            if (metaFileInline) metaFileInline.classList.remove('hidden');
 
             const reader = new FileReader();
             reader.onload = function(evt) {
@@ -509,7 +473,7 @@
                 originalPreviewUrl = evt.target.result;
                 previewImage.onload = function() {
                     if (previewImage.src === originalPreviewUrl) {
-                        metaFileDim.textContent = previewImage.naturalWidth + ' × ' + previewImage.naturalHeight + ' px';
+                        metaFileDim.textContent = previewImage.naturalWidth + '×' + previewImage.naturalHeight;
                     }
                 };
                 previewImage.src = originalPreviewUrl;
@@ -700,7 +664,7 @@
                 c2paBanner.classList.add('hidden');
             }
 
-            // Read-Only Proportional Split Bar
+            // Proportional Split Bar
             document.getElementById('probRealVal').textContent = fmtPct(probReal);
             document.getElementById('probFakeVal').textContent = fmtPct(probFake);
             document.getElementById('inferTimeVal').textContent = (data.inference_ms || 0) + ' ms';
@@ -710,11 +674,11 @@
             document.getElementById('splitThresholdLine').style.left = (threshold * 100).toFixed(1) + '%';
             document.getElementById('splitThresholdLabel').textContent = 'Ambang ' + Math.round(threshold * 100) + '%';
 
-            // Comparison Table + Live Per-Card Score Pills + Plain-Language Consensus
+            // Comparison Table + Live Pill Badges + 1-Line Consensus
             const tbody = document.getElementById('comparisonTableBody');
             tbody.innerHTML = '';
             const compMap = data.comparison || {};
-            const preferred = ['ensemble', 'smaug', 'detectra', 'vit', 'convnext_tiny', 'resnet18', 'ela'];
+            const preferred = ['ensemble', 'swinv2', 'smaug', 'detectra', 'vit', 'convnext_tiny', 'resnet18', 'ela'];
             const order = [...preferred, ...Object.keys(compMap).filter(k => !preferred.includes(k))];
             const rendered = new Set();
             let votesAi = 0;
@@ -735,13 +699,9 @@
                 const livePill = document.getElementById('algoLive-' + algoId);
                 if (livePill) {
                     livePill.className = 'algo-live-pill ' + (rowFake ? 'live-fake' : 'live-real');
-                    livePill.textContent = '';
-                    const lblSpan = document.createElement('span');
-                    lblSpan.textContent = rowFake ? 'AI' : 'ASLI';
-                    const pctSpan = document.createElement('span');
-                    pctSpan.textContent = fmtPct(rowFake ? row.prob_fake : row.prob_real);
-                    livePill.appendChild(lblSpan);
-                    livePill.appendChild(pctSpan);
+                    livePill.textContent = (rowFake ? 'AI ' : 'ASLI ') + fmtPct(rowFake ? row.prob_fake : row.prob_real);
+                    const pillBtn = livePill.closest && livePill.closest('.algo-pill');
+                    if (pillBtn) pillBtn.classList.add('has-live');
                 }
 
                 const tr = document.createElement('tr');
@@ -755,7 +715,7 @@
                 if (algoId === data.algorithm) {
                     const tag = document.createElement('span');
                     tag.className = 'chip chip-accent';
-                    tag.style.marginLeft = '8px';
+                    tag.style.marginLeft = '6px';
                     tag.style.padding = '1px 5px';
                     tag.style.fontSize = '9.5px';
                     tag.textContent = 'AKTIF';
@@ -786,7 +746,6 @@
                 tbody.appendChild(tr);
             });
 
-            // Concise, human-friendly consensus summary (1 line, zero jargon)
             const consensusStrip = document.getElementById('consensusStrip');
             const consensusText = document.getElementById('consensusText');
             const totalPeers = votesAi + votesReal;
@@ -795,13 +754,13 @@
                     consensusStrip.classList.remove('hidden');
                     if (votesAi === totalPeers) {
                         consensusStrip.className = 'alert alert-error';
-                        consensusText.textContent = 'Seluruh mesin (' + votesAi + ' dari ' + totalPeers + ') sepakat gambar ini terdeteksi AI.';
+                        consensusText.textContent = 'Seluruh mesin (' + votesAi + '/' + totalPeers + ') sepakat gambar ini terdeteksi AI.';
                     } else if (votesReal === totalPeers) {
                         consensusStrip.className = 'alert alert-success';
-                        consensusText.textContent = 'Seluruh mesin (' + votesReal + ' dari ' + totalPeers + ') sepakat gambar ini Foto Asli.';
+                        consensusText.textContent = 'Seluruh mesin (' + votesReal + '/' + totalPeers + ') sepakat gambar ini Foto Asli.';
                     } else {
                         consensusStrip.className = 'alert alert-info';
-                        consensusText.textContent = 'Ringkasan mesin: ' + votesAi + ' mendeteksi AI, ' + votesReal + ' menilai Foto Asli. Gunakan Ensemble SOTA untuk hasil paling akurat.';
+                        consensusText.textContent = 'Konsensus mesin: ' + votesAi + ' AI vs ' + votesReal + ' Asli. Ensemble SOTA memberikan keputusan paling akurat.';
                     }
                 } else {
                     consensusStrip.classList.add('hidden');

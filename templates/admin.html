@@ -574,7 +574,8 @@
                             <div class="field">
                                 <label class="field-label">Metode Fusi Ensemble</label>
                                 <select id="cfgEnsembleMode" class="select">
-                                    <option value="noisy_or">Bayesian Noisy-OR (Rekomendasi — 98,8% Akurasi / 0% FPR)</option>
+                                    <option value="log_odds">Bayesian Log-Odds Consensus (Rekomendasi — 98,0% Akurasi / 0% FPR)</option>
+                                    <option value="noisy_or">Bayesian Noisy-OR (High Recall)</option>
                                     <option value="weighted_avg">Weighted Average (Rata-Rata Terbobot Klasik)</option>
                                 </select>
                             </div>
@@ -583,19 +584,23 @@
                                 <label class="field-label">Bobot Reliabilitas Ensemble (0.00 – 1.00)</label>
                                 <div class="grid-3" style="gap: 8px; margin-bottom: 8px;">
                                     <div>
+                                        <span style="font-size: 11px; color: var(--text-muted);">OpenFake SwinV2</span>
+                                        <input type="number" id="wSwinv2" class="input mono" min="0" max="1" step="0.02" value="0.60">
+                                    </div>
+                                    <div>
                                         <span style="font-size: 11px; color: var(--text-muted);">Smaug-AI</span>
-                                        <input type="number" id="wSmaug" class="input mono" min="0" max="1" step="0.02" value="0.96">
+                                        <input type="number" id="wSmaug" class="input mono" min="0" max="1" step="0.02" value="0.30">
                                     </div>
                                     <div>
                                         <span style="font-size: 11px; color: var(--text-muted);">ViT-S/16</span>
-                                        <input type="number" id="wVit" class="input mono" min="0" max="1" step="0.02" value="0.92">
-                                    </div>
-                                    <div>
-                                        <span style="font-size: 11px; color: var(--text-muted);">Detectra</span>
-                                        <input type="number" id="wDetectra" class="input mono" min="0" max="1" step="0.02" value="0.65">
+                                        <input type="number" id="wVit" class="input mono" min="0" max="1" step="0.02" value="0.40">
                                     </div>
                                 </div>
-                                <div class="grid-2" style="gap: 8px;">
+                                <div class="grid-3" style="gap: 8px;">
+                                    <div>
+                                        <span style="font-size: 11px; color: var(--text-muted);">Detectra</span>
+                                        <input type="number" id="wDetectra" class="input mono" min="0" max="1" step="0.02" value="0.15">
+                                    </div>
                                     <div>
                                         <span style="font-size: 11px; color: var(--text-muted);">ResNet-18</span>
                                         <input type="number" id="wResnet" class="input mono" min="0" max="1" step="0.02" value="0.00">
@@ -1297,11 +1302,12 @@
             });
 
             document.getElementById('cfgThreshold').value = Number(cfg.decision_threshold || 0.5).toFixed(2);
-            document.getElementById('cfgEnsembleMode').value = cfg.ensemble_mode || 'noisy_or';
+            document.getElementById('cfgEnsembleMode').value = cfg.ensemble_mode || 'log_odds';
             const w = cfg.ensemble_weights || {};
-            document.getElementById('wSmaug').value = w.smaug ?? 0.96;
-            document.getElementById('wVit').value = w.vit ?? 0.92;
-            document.getElementById('wDetectra').value = w.detectra ?? 0.65;
+            document.getElementById('wSwinv2').value = w.swinv2 ?? 0.60;
+            document.getElementById('wSmaug').value = w.smaug ?? 0.30;
+            document.getElementById('wVit').value = w.vit ?? 0.40;
+            document.getElementById('wDetectra').value = w.detectra ?? 0.15;
             document.getElementById('wResnet').value = w.resnet18 ?? 0.00;
             document.getElementById('wEla').value = w.ela ?? 0.00;
 
@@ -1353,6 +1359,7 @@
                     decision_threshold: Number(document.getElementById('cfgThreshold').value),
                     ensemble_mode: document.getElementById('cfgEnsembleMode').value,
                     ensemble_weights: {
+                        swinv2: Number(document.getElementById('wSwinv2').value),
                         smaug: Number(document.getElementById('wSmaug').value),
                         vit: Number(document.getElementById('wVit').value),
                         detectra: Number(document.getElementById('wDetectra').value),
